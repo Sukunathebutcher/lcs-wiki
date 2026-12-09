@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- BROWSER TITLE: intentionally blank until the site name is decided -->
+  <title></title>
+  <link rel="stylesheet" href="css/ascend-base.css">
+  <link rel="stylesheet" href="css/character-stats.css">
+  <style>
+    /* Stat tiers: tiny plain list items. No colours, no borders, no descriptions. Inherits site type. */
+    .tier-key { display: flex; flex-wrap: wrap; gap: 2px 10px; margin: 0 0 20px; padding: 0; list-style: none; }
+    .tier-key li, .tier-chip { font: inherit; font-size: 11px; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: inherit; background: none; border: 0; padding: 0; box-shadow: none; }
+    .tier-key li { padding: 2px 4px; }
+    .tier-chip { display: inline; padding: 0; }
+    /* Affiliation + name share one gradient strip over the portrait, so neither sits on bare image
+       and the two don't overlap. flip__name's own gradient/padding is switched off inside this wrapper. */
+    .flip__caption { position: relative; z-index: 1; padding: 10px 34px 14px 8px;
+      background: linear-gradient(rgba(0,0,0,.8), rgba(0,0,0,.55) 60%, transparent); }
+    .flip__caption .flip__affil { display: block; margin: 0; }
+    .flip__caption .flip__name { position: static; z-index: auto; margin: 2px 0 0; padding: 0; background: none; }
+
+    /* --- Mastery / Path / Despair orbs --- */
+    .orb { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; position: relative; }
+    .orb--sm { width: 8px; height: 8px; }
+    .orb--red { background: radial-gradient(circle at 32% 28%, #fff, #ff5252 35%, #b71c1c 100%); box-shadow: 0 0 4px 1px rgba(255,82,82,.8), 0 0 10px 3px rgba(255,82,82,.4); }
+    .orb--blue { background: radial-gradient(circle at 32% 28%, #fff, #4fa3ff 35%, #0d47a1 100%); box-shadow: 0 0 4px 1px rgba(79,163,255,.8), 0 0 10px 3px rgba(79,163,255,.4); }
+    .orb--pink { background: radial-gradient(circle at 32% 28%, #fff, #ff5caa 35%, #ad1457 100%); box-shadow: 0 0 4px 1px rgba(255,92,170,.8), 0 0 10px 3px rgba(255,92,170,.4); }
+    .orb--green { background: radial-gradient(circle at 32% 28%, #fff, #5fe37c 35%, #1b5e20 100%); box-shadow: 0 0 4px 1px rgba(95,227,124,.8), 0 0 10px 3px rgba(95,227,124,.4); }
+    .orb--purple { background: radial-gradient(circle at 32% 28%, #fff, #b06bff 35%, #4a148c 100%); box-shadow: 0 0 4px 1px rgba(176,107,255,.8), 0 0 10px 3px rgba(176,107,255,.4); }
+    .orb--white { background: radial-gradient(circle at 32% 28%, #fff, #fff 45%, #cfd8ff 100%); box-shadow: 0 0 5px 2px #fff, 0 0 12px 4px rgba(255,255,255,.6); }
+    .orb--despair { background: radial-gradient(circle at 35% 30%, #4a4a4a, #111 55%, #000 100%); box-shadow: 0 0 4px 1px rgba(200,200,200,.4), 0 0 12px 5px rgba(180,180,180,.25); }
+    .orb--despair::before, .orb--despair::after { content: ""; position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.6), transparent 70%); filter: blur(1.5px); }
+    .orb--despair::before { width: 6px; height: 6px; top: -4px; left: -2px; }
+    .orb--despair::after { width: 4px; height: 4px; top: -6px; left: 3px; }
+
+    /* Path symbol: sits top-right of the portrait on the card front, directly inside .flip__front
+       (already position:absolute via .flip__face), so no extra wrapper is needed around the image. */
+    .flip__path { position: absolute; z-index: 3; top: 8px; right: 10px; font-size: 20px; line-height: 1; color: #fff;
+      text-shadow: 0 0 4px #fff, 0 0 10px rgba(255,255,255,.85), 0 0 18px rgba(207,224,255,.6);
+      animation: path-pulse 2.4s ease-in-out infinite; }
+    @keyframes path-pulse { 0%, 100% { opacity: .85; } 50% { opacity: 1; text-shadow: 0 0 6px #fff, 0 0 16px rgba(255,255,255,.95), 0 0 26px rgba(207,224,255,.75); } }
+
+    /* Mastery-count orb row: sits above the "Flip back" button, right-aligned under the name */
+    .flip__head-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .orb-row { display: flex; gap: 4px; align-items: center; }
+
+    /* ── Seven-block stat bars ──────────────────────────────────────────────
+       Each stat row on the card back shows a letter badge + 7 narrow blocks.
+       Block fill is proportional to the tier value; + and − partly fill the
+       last block. Unknown stats get a striped empty bar. */
+    .seg { display: flex; gap: 2px; margin-top: 3px; }
+    .seg b { flex: 1; height: 4px; border-radius: 1px; background: #2a2520; position: relative; overflow: hidden; }
+    .seg b i { position: absolute; inset: 0; background: var(--accent, #c8963e); }
+    /* Unknown: diagonal stripe, no fill */
+    .seg--unk b { background: repeating-linear-gradient(135deg, #2a2520 0 3px, #3b352d 3px 4px); }
+    .seg--unk b i { display: none; }
+    /* The dt/dd pair for each stat is a small column so the bar sits beneath */
+    .flip__tiers > div { display: flex; flex-direction: column; }
+    .flip__tiers > div dd { margin: 0; }
+
+    /* Mastery chips: orb + colour-matched text, used on card back and on the profile's Masteries panel */
+    .chip--mastery { display: inline-flex; align-items: center; gap: 6px; }
+    .chip--mastery .orb { width: 12px; height: 12px; }
+    .chip__text--red { color: #ff8a8a; }
+    .chip__text--blue { color: #7fb8ff; }
+    .chip__text--pink { color: #ff8fc4; }
+    .chip__text--green { color: #8ef0a6; }
+    .chip__text--purple { color: #c9a3ff; }
+    .chip__text--despair { color: #bdbdbd; }
+
+    /* Unique skill tiles: image placeholder on top, name below, all same size */
+    .skills-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; margin: 0; }
+    .skill-tile {
+      position: relative;
+      width: 72px;
+      cursor: default;
+    }
+    .skill-tile__img {
+      width: 72px; height: 72px;
+      border-radius: 5px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      font-size: 18px; color: rgba(255,255,255,.18);
+    }
+    .skill-tile__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .skill-tile__name {
+      margin-top: 4px;
+      font-size: 9px;
+      line-height: 1.3;
+      text-align: center;
+      color: var(--bone, #d4c9b8);
+      word-break: break-word;
+    }
+    /* Hover preview — only shown on tiles that have an image */
+    .skill-tile__pop {
+      display: none;
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%; transform: translateX(-50%);
+      z-index: 50;
+      background: var(--surface, #1a1a1a);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 6px;
+      padding: 3px;
+      box-shadow: 0 4px 16px rgba(0,0,0,.7);
+      pointer-events: none;
+      width: 120px;
+    }
+    .skill-tile__pop img { width: 100%; height: auto; border-radius: 4px; display: block; }
+    .skill-tile--has-img:hover .skill-tile__pop,
+    .skill-tile--has-img:focus-within .skill-tile__pop { display: block; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html" aria-label="Home">
+        <i class="brand__mark" aria-hidden="true"></i>
+        <span class="brand__name"><!-- BRAND NAME: intentionally blank --></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="character-stats.html" aria-current="page">Characters</a>
+        <a href="vote-rankings.html">Rankings</a>
+        <a href="community-threads.html">Community</a>
+        <a href="chapter-reviews.html">Chapter Reviews</a>
+        <a href="index.html#lookism">Lookism</a>
+      </nav>
+      <form class="search" role="search" action="#">
+        <input type="search" placeholder="Search (not yet active)" aria-label="Search, not yet active" disabled>
+      </form>
+    </div>
+  </header>
+
+  <main id="main" class="wrap page">
+    <h1 class="display">Characters</h1>
+    <p class="label">Select a card to see its stats</p>
+    <div id="roster"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p class="ph">[Footer tagline]</p>
+      <nav class="footer-nav" aria-label="Footer"><a href="index.html">Home</a><a href="character-stats.html">Characters</a><a href="vote-rankings.html">Rankings</a><a href="community-threads.html">Community</a><a href="chapter-reviews.html">Chapter Reviews</a></nav>
+    </div>
+  </footer>
+
+<script src="css/characters-data.js"></script>
+<script src="css/unique-skills-data.js"></script>
+<script src="css/characters-live.js"></script>
+<script src="css/tiers.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0/dist/umd/supabase.js"></script>
+<script src="css/supabase-client.js"></script>
+<script src="css/auth-state.js"></script>
+<script>
+(function () {
+var roster = document.getElementById("roster");
+if (typeof CHARACTERS === "undefined") {
+  roster.innerHTML = '<p class="empty">Character data did not load. Make sure css/characters-data.js is uploaded next to your other css files.</p>';
+  return;
+}
+
+function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+/* Stat tiers: plain text chip on the cards, and a tiny label-only list at the top (built from the tiers actually in use). */
+function badge(t) { return '<span class="tier-chip">' + (window.TIERS ? TIERS.badge(t) : esc(t == null ? "\u2014" : t)) + '</span>'; }
+
+/* Seven-block bar for a stat letter (uses TIERS.pct if available, else manual mapping). */
+function bp(c, k) { return window.CharacterLive ? CharacterLive.barPct(c, k) : null; }
+/* Images of this character using each of its masteries; nothing is drawn until some are added in the dock. */
+function mShots(c) {
+  var l = window.CharacterLive ? CharacterLive.masteryShots(c) : [];
+  if (!l.length) return '';
+  return '<ul class="mastery-shots" style="display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0;padding:0;list-style:none">' + l.map(function (m) {
+    return m.imgs.map(function (u) { return '<li><img src="' + esc(u) + '" alt="' + esc(m.name) + '" title="' + esc(m.name) + '" loading="lazy" style="width:44px;height:44px;object-fit:cover;border-radius:4px;display:block"></li>'; }).join('');
+  }).join('') + '</ul>';
+}
+function segBar(t, over) {
+  var BLOCKS = 7;
+  /* Determine fill 0\u20137 (can be fractional for +/-) */
+  var pct = over != null ? over : (window.TIERS ? TIERS.pct(t) : null);
+  var isUnk = !t || t === "?" || (typeof t === "string" && t.toLowerCase() === "unknown");
+  if (isUnk && over == null) return '<div class="seg seg--unk">' + Array(BLOCKS).fill('<b><i></i></b>').join("") + '</div>';
+  if (pct == null || pct === 0) return '<div class="seg">' + Array(BLOCKS).fill('<b></b>').join("") + '</div>';
+  /* pct is 0\u2013100; map to 0\u2013BLOCKS fill */
+  var fill = (pct / 100) * BLOCKS;  /* e.g. S=7, A+=6.33, A=6, A-=5.67 */
+  var blocks = "";
+  for (var i = 0; i < BLOCKS; i++) {
+    var portion = Math.min(1, Math.max(0, fill - i));
+    if (portion <= 0) { blocks += '<b></b>'; }
+    else if (portion >= 1) { blocks += '<b><i style="right:0"></i></b>'; }
+    else { blocks += '<b><i style="right:' + Math.round((1 - portion) * 100) + '%"></i></b>'; }
+  }
+  return '<div class="seg">' + blocks + '</div>';
+}
+function tierKey() {
+  var old = document.getElementById("tierKey"); if (old) old.remove();
+  if (!window.TIERS) return;
+  roster.insertAdjacentHTML("beforebegin",
+    '<ul class="tier-key" id="tierKey" aria-label="Stat tiers">' +
+    (TIERS.steps || TIERS.order.slice().reverse()).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") +
+    '</ul>');
+}
+function chips(list) { list = list || []; return '<ul class="chips">' + (list.length ? list : ["—"]).map(function (x) { return '<li class="chip">' + esc(x) + '</li>'; }).join("") + '</ul>'; }
+function skillChips(c) {
+  var list = window.CharacterLive ? CharacterLive.skillCards(c) : (c.skills || []).map(function (x) { return typeof x === 'string' ? { name: x, imgs: [] } : { name: x.name, imgs: x.img ? [x.img] : [] }; });
+  if (!list.length) return '<ul class="chips"><li class="chip">—</li></ul>';
+  return '<ul class="skills-chips">' + list.map(function (s) {
+    var name = s.name;
+    var img  = s.imgs && s.imgs[0] ? s.imgs[0] : null;
+    var hasImg = !!img;
+    var imgContent = hasImg
+      ? '<img src="' + esc(img) + '" alt="' + esc(name) + '" loading="lazy">'
+      : '✦';
+    var pop = hasImg
+      ? '<span class="skill-tile__pop"><img src="' + esc(img) + '" alt="' + esc(name) + '" loading="lazy"></span>'
+      : '';
+    return '<li class="skill-tile' + (hasImg ? ' skill-tile--has-img' : '') + '" tabindex="' + (hasImg ? '0' : '-1') + '">' +
+      '<div class="skill-tile__img">' + imgContent + '</div>' +
+      '<p class="skill-tile__name">' + esc(name) + '</p>' +
+      pop +
+      '</li>';
+  }).join("") + '</ul>';
+}
+
+/* --- Mastery / Path / Despair helpers ---
+   Masteries are coloured per type; Despair is treated as one more mastery (black orb, confirmed holders only);
+   Path is a separate white orb shown only on the card front (image side), not in any mastery list. */
+var MASTERY_COLOR = { "Strength": "red", "Speed": "blue", "Technique": "pink", "Endurance": "green", "Conviction/Overcome": "purple" };
+function masteryColor(name) { return MASTERY_COLOR[name] || "gray"; }
+function masteryItems(c) {
+  var items = (c.masteries || []).map(function (m) { return { label: m, color: masteryColor(m) }; });
+  if (c.despair === "Confirmed") items.push({ label: "Despair", color: "despair" });
+  return items;
+}
+function orbSpan(color, small) { return '<span class="orb orb--' + color + (small ? ' orb--sm' : '') + '" aria-hidden="true"></span>'; }
+function masteryIcon(name, color, small) {
+  var im = window.CharacterLive && CharacterLive.masteryImg(name);
+  if (!im) return orbSpan(color, small);
+  var px = small ? 12 : 16;
+  return '<img class="orb-img" src="' + esc(im) + '" alt="" width="' + px + '" height="' + px + '" style="width:' + px + 'px;height:' + px + 'px;border-radius:50%;object-fit:cover;flex-shrink:0" loading="lazy">';
+}
+/* Masteries list on the card back and on the profile's Masteries panel: orb + colour-matched text. */
+function masteryChips(c) {
+  var items = masteryItems(c);
+  if (!items.length) return '<ul class="chips"><li class="chip">—</li></ul>';
+  return '<ul class="chips chips--mastery">' + items.map(function (it) {
+    return '<li class="chip chip--mastery">' + masteryIcon(it.label, it.color) + '<span class="chip__text chip__text--' + it.color + '">' + esc(it.label) + '</span></li>';
+  }).join("") + '</ul>';
+}
+/* Compact orb row, top-right of the card back: quick read of which/how many masteries this character holds. */
+function orbRow(c) {
+  var items = masteryItems(c);
+  if (!items.length) return "";
+  return '<div class="orb-row" aria-label="Masteries: ' + esc(items.map(function (i) { return i.label; }).join(", ")) + '">' + items.map(function (it) { return masteryIcon(it.label, it.color, true); }).join("") + '</div>';
+}
+
+function cardHTML(c) {
+  var pic = c.img ? '<img loading="lazy" src="' + esc(c.img) + '" alt="' + esc(c.name) + '">'
+                  : '<div class="img-ph img-ph--portrait" role="img" aria-label="Character image placeholder"><span class="img-ph__label">Character image</span></div>';
+  var s = c.stats;
+  /* Path orb only on confirmed holders; it marks the portrait, not the masteries list. */
+  var pathOrb = c.path === "confirmed" ? '<span class="flip__path" aria-hidden="true" title="Path">♾</span>' : "";
+  return '<div class="flip">' +
+    '<div class="flip__inner">' +
+      '<button type="button" class="flip__face flip__front" aria-label="Show stats for ' + esc(c.name) + '">' +
+        pic + pathOrb +
+        '<div class="flip__caption">' +
+          (c.affiliation ? '<p class="label flip__affil">' + esc(c.affiliation) + '</p>' : '') +
+          '<h3 class="flip__name">' + esc(c.name) + '</h3>' +
+        '</div>' +
+      '</button>' +
+      '<div class="flip__face flip__back" aria-hidden="true">' +
+        '<div class="flip__head"><h3>' + esc(c.name) + '</h3><div class="flip__head-right">' + orbRow(c) + '<button type="button" class="flip__turn" tabindex="-1">Flip back</button></div></div>' +
+        '<dl class="flip__tiers">' +
+        '<div><dt>Attack potency</dt><dd>' + badge(s.ap) + segBar(s.ap, bp(c, "ap")) + '</dd></div>' +
+        '<div><dt>Speed</dt><dd>' + badge(s.speed) + segBar(s.speed, bp(c, "speed")) + '</dd></div>' +
+        '<div><dt>Endurance / durability</dt><dd>' + badge(s.end) + segBar(s.end, bp(c, "end")) + '</dd></div>' +
+        '<div><dt>Technique</dt><dd>' + badge(s.tech) + segBar(s.tech, bp(c, "tech")) + '</dd></div>' +
+        '</dl>' +
+        '<div><p class="label">Masteries</p>' + masteryChips(c) + mShots(c) + '</div>' +
+        '<div><p class="label">Unique skills</p>' + skillChips(c) + '</div>' +
+        '<div><p class="label">Fighting Style</p>' + chips(c.fightingStyle) + '</div>' +
+        '<a class="flip__more" href="character-profile.html?c=' + encodeURIComponent(c.slug) + '" tabindex="-1"><span>Read more</span></a>' +
+      '</div>' +
+    '</div></div>';
+}
+
+/* Group: generation only — affiliation is shown on each card */
+function draw() {
+  var tree = {};
+  CHARACTERS.forEach(function (c) { (tree[c.generation] = tree[c.generation] || []).push(c); });
+  document.getElementById("roster").innerHTML = Object.keys(tree).map(function (g) {
+    return '<section class="char-group"><div class="section-head"><h2 class="section-head__title char-gen">' + esc(window.CharacterLive ? CharacterLive.label(g) : g) + '</h2></div>' +
+      '<div class="char-grid">' + tree[g].map(cardHTML).join("") + '</div></section>';
+  }).join("");
+  tierKey();
+}
+draw();
+/* Everything saved through the dock (edits, status, order, sections, mastery images, new characters) is merged over the roster. */
+if (window.sb) {
+  var sbc = window.sb;
+  Promise.all([
+    sbc.from("lcs_character_profiles").select("slug,data,status,pos").then(function (r) {
+      return r && r.error ? sbc.from("lcs_character_profiles").select("slug,data") : r;   /* database not updated yet: old columns only */
+    }),
+    sbc.from("lcs_character_groups").select("key,label,pos").then(function (r) { return r; }, function () { return {}; }),
+    sbc.from("lcs_mastery_images").select("mastery,img").then(function (r) { return r; }, function () { return {}; })
+  ]).then(function (a) {
+    CharacterLive.setGroups(a[1] && a[1].data);
+    CharacterLive.setMasteryImages(a[2] && a[2].data);
+    CharacterLive.apply(CHARACTERS, (a[0] && a[0].data) || []);
+    draw();
+  }).catch(function () {});
+}
+
+/* Flip: front button flips to back; "Flip back" returns. Only the visible face is focusable. */
+function setFlip(card, on) {
+  card.classList.toggle("is-flipped", on);
+  card.querySelector(".flip__front").setAttribute("aria-hidden", on);
+  card.querySelector(".flip__front").tabIndex = on ? -1 : 0;
+  var back = card.querySelector(".flip__back");
+  back.setAttribute("aria-hidden", !on);
+  back.querySelectorAll("a, button").forEach(function (el) { el.tabIndex = on ? 0 : -1; });
+  (on ? back.querySelector(".flip__turn") : card.querySelector(".flip__front")).focus({ preventScroll: true });
+}
+document.getElementById("roster").addEventListener("click", function (e) {
+  var card = e.target.closest(".flip");
+  if (!card || e.target.closest(".flip__more")) return;
+  setFlip(card, !card.classList.contains("is-flipped"));
+});
+})();
+</script>
+<script src="js/admin-dock-global.js" defer></script>
+<script src="js/admin-dock-ext.js" defer></script>
+<script src="js/admin-dock-characters.js" defer></script>
+</body>
+</html>

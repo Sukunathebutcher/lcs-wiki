@@ -1,0 +1,12 @@
+/* Data layer. Today: browser localStorage. Later: swap get/put for Supabase calls; nothing else changes. */
+(function(){
+var K='lk_reviews_v1',D={reviews:[],arcs:[{name:'HFW',summary:''}]};
+window.Store={
+ get:function(){try{return JSON.parse(localStorage.getItem(K))||JSON.parse(JSON.stringify(D))}catch(e){return JSON.parse(JSON.stringify(D))}},
+ put:function(d){localStorage.setItem(K,JSON.stringify(d))}
+};
+window.esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+window.slugify=function(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')};
+window.pubReviews=function(){return Store.get().reviews.filter(function(r){return r.status==='published'}).sort(function(a,b){return b.chapter-a.chapter})};
+window.reviewLink=function(r){return 'chapter-review.html?slug='+encodeURIComponent(r.slug)};
+})();

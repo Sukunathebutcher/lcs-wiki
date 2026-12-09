@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- BROWSER TITLE: intentionally blank until the site name is decided -->
+  <title></title>
+  <link rel="stylesheet" href="css/ascend-base.css">
+  <link rel="stylesheet" href="css/chapter-reviews.css">
+  <link rel="stylesheet" href="css/reviews-extra.css">
+</head>
+<body class="rv-light">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html" aria-label="Home"><i class="brand__mark" aria-hidden="true"></i><span class="brand__name"><!-- BRAND NAME: intentionally blank --></span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a><a href="character-stats.html">Characters</a><a href="vote-rankings.html">Rankings</a><a href="community-threads.html">Community</a><a href="chapter-reviews.html" aria-current="page">Chapter Reviews</a><a href="index.html#lookism">Lookism</a>
+      </nav>
+    </div>
+  </header>
+  <section class="rv-banner" id="rv-banner" aria-label="Chapter Reviews"></section>
+  <main id="main" class="wrap rv rvh">
+    <nav class="rv-panel rvh__side" aria-label="Browse">
+      <div class="rv-panel__h">Browse</div>
+      <div class="rv-links"><a href="#latest">Latest Review</a><a href="#arcs">Arc Summaries</a><a href="#all">All Reviews</a></div>
+      <div class="rv-sub">By Arc</div><div class="rv-links" id="rv-side-arcs"></div>
+    </nav>
+    <div class="rvh__main">
+      <section id="latest" aria-labelledby="latest-h"><div class="rv-sec"><h2 id="latest-h">Latest Review</h2></div><div id="rv-latest"></div></section>
+      <section id="arcs" aria-labelledby="arcs-h"><div class="rv-sec"><h2 id="arcs-h">Arc Summaries</h2></div><div class="rv-arcs" id="rv-arcsum"></div></section>
+      <section id="all" aria-labelledby="all-h"><div class="rv-sec"><h2 id="all-h">All Chapter Reviews</h2><span id="rv-note"></span></div>
+        <div class="rv-tablewrap"><table class="rv-table"><thead><tr><th scope="col">Chapter</th><th scope="col">Title</th><th scope="col">Arc</th><th scope="col">Date</th><th scope="col">Rating</th></tr></thead><tbody id="rv-rows"></tbody></table></div></section>
+      <section aria-labelledby="by-h"><div class="rv-sec"><h2 id="by-h">Reviews by Arc</h2></div><div class="rv-arcs" id="rv-byarc"></div></section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-row"><p class="ph">[Footer tagline]</p><nav class="footer-nav" aria-label="Footer"><a href="index.html">Home</a><a href="character-stats.html">Characters</a><a href="vote-rankings.html">Rankings</a><a href="community-threads.html">Community</a><a href="chapter-reviews.html">Chapter Reviews</a></nav></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0/dist/umd/supabase.js"></script>
+<script src="css/supabase-client.js"></script>
+<script src="css/auth-state.js"></script>
+<script src="js/reviews-store.js"></script><script src="js/reviews-page.js"></script>
+<script src="js/admin-dock-reviews.js" defer></script>
+</body></html>

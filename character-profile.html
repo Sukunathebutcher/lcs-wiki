@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- BROWSER TITLE: intentionally blank until the site name is decided -->
+  <title></title>
+  <link rel="stylesheet" href="css/ascend-base.css">
+  <link rel="stylesheet" href="css/character-profile.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html" aria-label="Home">
+        <i class="brand__mark" aria-hidden="true"></i>
+        <span class="brand__name"><!-- BRAND NAME: intentionally blank --></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="character-stats.html" aria-current="page">Characters</a>
+        <a href="vote-rankings.html">Rankings</a>
+        <a href="community-threads.html">Community</a>
+        <a href="chapter-reviews.html">Chapter Reviews</a>
+        <a href="index.html#lookism">Lookism</a>
+      </nav>
+      <!-- Search is visual only until JavaScript/backend is added -->
+      <form class="search" role="search" action="#">
+        <input type="search" placeholder="Search (not yet active)" aria-label="Search, not yet active" disabled>
+      </form>
+    </div>
+  </header>
+
+  <main id="main" class="wrap page">
+
+    <!-- Header: identity + power tier only. Age, height, gender and aliases are left out —
+         this page is fighting/battle information only. -->
+    <header class="profile-head">
+      <div class="profile-head__img">
+        <div class="img-ph img-ph--portrait profile-head__media" role="img" aria-label="Character image placeholder"><span class="img-ph__label">Character image</span></div>
+      </div>
+      <div class="profile-head__id">
+        <p class="label ph">[Affiliation]</p>
+        <h1 class="display profile-head__name ph">[Character name]</h1>
+        <ul class="chips"><li class="chip ph">[Tag]</li><li class="chip ph">[Tag]</li><li class="chip ph">[Tag]</li></ul>
+      </div>
+      <div class="tier" role="group" aria-label="Tier"><span class="label">Tier</span><b class="tier__letter">&mdash;</b><span class="ph">[Tier note]</span></div>
+    </header>
+
+    <!-- Section tabs: in-page links that jump to the sections below -->
+    <nav class="tabs" aria-label="Profile sections">
+      <a href="#stats">Stat tiers</a><a href="#masteries">Masteries</a><a href="#skills">Unique skills</a>
+      <a href="#summary">Summary</a><a href="#feats">Feats &amp; references</a><a href="#battles">Battle history</a>
+    </nav>
+
+    <div class="profile-grid">
+    <section class="profile-section" id="stats" aria-labelledby="stats-h">
+      <div class="section-head"><h2 class="section-head__title" id="stats-h">Stat tiers</h2></div>
+      <div class="panel">
+        <div class="stat-block">
+          <div class="stat stat--tier">
+            <span class="stat__label">Attack potency (AP)</span>
+            <span class="stat__bar"><i class="w-0"></i></span>
+            <span class="stat__value ph">[AP tier]</span>
+          </div>
+        </div>
+        <div class="stat-block">
+          <div class="stat stat--tier">
+            <span class="stat__label">Speed</span>
+            <span class="stat__bar"><i class="w-0"></i></span>
+            <span class="stat__value ph">[Speed tier]</span>
+          </div>
+        </div>
+        <div class="stat-block">
+          <div class="stat stat--tier">
+            <span class="stat__label">Durability / endurance</span>
+            <span class="stat__bar"><i class="w-0"></i></span>
+            <span class="stat__value ph">[Durability tier]</span>
+          </div>
+        </div>
+        <div class="stat-block">
+          <div class="stat stat--tier">
+            <span class="stat__label">Technique</span>
+            <span class="stat__bar"><i class="w-0"></i></span>
+            <span class="stat__value ph">[Technique tier]</span>
+          </div>
+        </div>
+        <p class="stat-note ph">Tiers use the F&ndash;S scale. Each rating should point to an evidence reference.</p>
+      </div>
+    </section>
+
+    <div class="profile-side">
+    <section class="profile-section" id="masteries" aria-labelledby="masteries-h">
+      <div class="section-head"><h2 class="section-head__title" id="masteries-h">Masteries</h2></div>
+      <div class="panel"><ul class="chips chips--mastery"><li class="chip ph">[Mastery]</li><li class="chip ph">[Mastery]</li></ul></div>
+    </section>
+
+    <section class="profile-section" id="skills" aria-labelledby="skills-h">
+      <div class="section-head"><h2 class="section-head__title" id="skills-h">Unique skills</h2></div>
+      <div class="panel"><ul class="chips"><li class="chip ph">[Unique skill]</li><li class="chip ph">[Unique skill]</li></ul></div>
+    </section>
+
+    </div>
+    </div>
+
+    <section class="profile-section" id="summary" aria-labelledby="summary-h">
+      <div class="section-head"><h2 class="section-head__title" id="summary-h">Summary</h2></div>
+      <div class="panel"><p class="summary__text ph">[Short summary]</p></div>
+    </section>
+
+    <section class="profile-section" id="feats" aria-labelledby="feats-h">
+      <div class="section-head"><h2 class="section-head__title" id="feats-h">Notable feats &amp; references</h2></div>
+      <div class="grid grid--3">
+        <article class="panel feat"><div class="img-ph feat__panel" role="img" aria-label="Manga panel placeholder"><span class="img-ph__label">Panel</span></div><p class="ph feat__title">[Feat title]</p><p class="ph feat__desc">[Short description]</p><p class="feat__cite ph">[Chapter, page]</p></article>
+        <article class="panel feat"><div class="img-ph feat__panel" role="img" aria-label="Manga panel placeholder"><span class="img-ph__label">Panel</span></div><p class="ph feat__title">[Feat title]</p><p class="ph feat__desc">[Short description]</p><p class="feat__cite ph">[Chapter, page]</p></article>
+        <article class="panel feat"><div class="img-ph feat__panel" role="img" aria-label="Manga panel placeholder"><span class="img-ph__label">Panel</span></div><p class="ph feat__title">[Feat title]</p><p class="ph feat__desc">[Short description]</p><p class="feat__cite ph">[Chapter, page]</p></article>
+      </div>
+    </section>
+
+    <section class="profile-section" id="battles" aria-labelledby="battles-h">
+      <div class="section-head"><h2 class="section-head__title" id="battles-h">Battle history</h2></div>
+      <div class="panel"><p class="battles__empty">No battles recorded yet.</p></div>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <!-- BRAND / TAGLINE: intentionally blank until provided -->
+      <p class="ph">[Footer tagline]</p>
+      <nav class="footer-nav" aria-label="Footer"><a href="index.html">Home</a><a href="character-stats.html">Characters</a><a href="vote-rankings.html">Rankings</a><a href="community-threads.html">Community</a><a href="chapter-reviews.html">Chapter Reviews</a></nav>
+    </div>
+  </footer>
+<script src="css/characters-data.js"></script>
+<script src="css/tiers.js"></script>
+<script src="css/unique-skills-data.js"></script>
+<script src="css/characters-live.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0/dist/umd/supabase.js"></script>
+<script src="css/supabase-client.js"></script>
+<script src="css/auth-state.js"></script>
+<script>
+/* Fills this profile from the roster entry named in ?c=<slug>. Without a match the placeholders stay.
+   Only fighting/battle information is shown: no age, height, gender, aliases, strengths/weaknesses,
+   or named-technique list.
+   Optional roster fields:
+     summary: "One or two sentences."   (a short one is built from the roster data if left out)
+     battles: [{ opponent: "", result: "Win" | "Loss" | "Draw", chapter: "", note: "" }]  */
+(function () {
+  var slug = new URLSearchParams(location.search).get("c");
+  var base = (window.CHARACTERS || []).filter(function (x) { return x.slug === slug; })[0];
+
+  function notFound() {
+    var main = document.getElementById("main");
+    var loaded = typeof window.CHARACTERS !== "undefined";
+    var title = loaded ? "Character not found" : "Character data did not load";
+    var text = loaded
+      ? "We could not find a character for this link."
+      : "The character data file is missing or failed to load.";
+    main.innerHTML = '<section class="panel"><div class="section-head"><h1 class="section-head__title">' + title + '</h1></div>' +
+      '<p>' + text + '</p><p><a href="character-stats.html">Back to all characters</a></p></section>';
+  }
+
+  function masteryIcon(name, color) {
+    var im = window.CharacterLive && CharacterLive.masteryImg(name);
+    if (!im) return '<i class="orb orb--' + color + '" aria-hidden="true"></i>';
+    return '<img class="orb-img" src="' + esc(im) + '" alt="" width="16" height="16" style="width:16px;height:16px;border-radius:50%;object-fit:cover;flex-shrink:0" loading="lazy">';
+  }
+  var MASTERY_COLOR = { "Strength": "red", "Speed": "blue", "Technique": "pink", "Endurance": "green", "Conviction/Overcome": "purple" };
+
+  /* Overall tier = sum of the rated stats / number of rated stats, rounded to the nearest step. */
+  var LADDER = ["F", "E-", "E", "E+", "D-", "D", "D+", "C-", "C", "C+", "B-", "B", "B+", "A-", "A", "A+", "S"];
+  function averageTier(stats) {
+    var points = ["ap", "speed", "end", "tech"]
+      .map(function (k) { return LADDER.indexOf(stats && stats[k]); })
+      .filter(function (n) { return n >= 0; });
+    if (!points.length) return "—";
+    var total = points.reduce(function (a, b) { return a + b; }, 0);
+    return LADDER[Math.round(total / points.length)];
+  }
+
+  /* Fallback summary, using only what the roster already says */
+  function autoSummary(c) {
+    var text = c.name;
+    if (c.title && c.title !== "Title unconfirmed") text += " — " + c.title;
+    text += ".";
+    var facts = [];
+    if (c.generation && c.generation !== "Unconfirmed") facts.push(window.CharacterLive ? CharacterLive.label(c.generation) : c.generation);
+    var group = c.affiliation || c.gang;
+    if (group && group !== "Unconfirmed" && group !== "Unaffiliated") facts.push(group);
+    if (facts.length) text += " " + facts.join(", ") + ".";
+    var labels = { ap: "attack potency", speed: "speed", end: "durability", tech: "technique" };
+    var rated = Object.keys(labels).filter(function (k) { return LADDER.indexOf(c.stats && c.stats[k]) >= 0; });
+    if (rated.length) {
+      var best = Math.max.apply(null, rated.map(function (k) { return LADDER.indexOf(c.stats[k]); }));
+      var top = rated.filter(function (k) { return LADDER.indexOf(c.stats[k]) === best; });
+      if (top.length === rated.length) text += " Rated " + LADDER[best] + (rated.length > 1 ? " across all rated stats." : " in " + labels[top[0]] + ".");
+      else text += " Strongest in " + top.map(function (k) { return labels[k]; }).join(", ").replace(/, ([^,]*)$/, " and $1") + " (" + LADDER[best] + ").";
+    }
+    return text;
+  }
+
+  function run(c) {
+    var TIERS = window.TIERS || { order: [], info: {}, badge: function (t) { return String(t || "—"); }, pct: function () { return 0; }, overall: function () { return "—"; }, name: function () { return ""; } };
+    function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; }
+    function set(el, t) { if (!el) return; el.textContent = t; el.classList.remove("ph"); }
+    function fill(ul, arr, cls) {
+      if (!ul || !arr || !arr.length) return;
+      ul.innerHTML = arr.map(function (x) { return '<li' + (cls ? ' class="' + cls + '"' : "") + '>' + esc(x) + '</li>'; }).join("");
+      ul.querySelectorAll("li").forEach(function (li) { li.classList.remove("ph"); });
+    }
+    /* Unique skills: a card per skill with every image and the masteries it uses; plain chips when no skill has an image. */
+    function renderSkills(c) {
+      var cards = CharacterLive.skillCards(c), panel = document.querySelector("#skills .panel");
+      if (!panel || !cards.length) return;
+      if (!cards.some(function (s) { return s.imgs.length; })) { fill(panel.querySelector(".chips"), cards.map(function (s) { return s.name; }), "chip"); return; }
+      panel.innerHTML = '<ul class="skill-grid">' + cards.map(function (s) {
+        var ms = (s.masteries || []).map(function (m) { return '<li>' + masteryIcon(m, MASTERY_COLOR[m] || "gray") + esc(m) + '</li>'; }).join("");
+        return '<li><div>' + s.imgs.map(function (u) { return '<img class="skill__img" src="' + esc(u) + '" alt="' + esc(s.name) + '" loading="lazy">'; }).join("") + '</div>' +
+          '<p class="skill__name">' + esc(s.name) + '</p>' + (ms ? '<ul class="skill__masteries">' + ms + '</ul>' : "") + '</li>';
+      }).join("") + '</ul>';
+    }
+    function widthClass(pct) {
+      var n = Math.max(0, Math.min(100, Math.round((pct || 0) / 10) * 10));
+      return "w-" + n;
+    }
+
+    /* ---- header ---- */
+    set(document.querySelector(".profile-head__name"), c.name);
+    set(document.querySelector(".profile-head .label"), c.gang || (c.tags && c.tags[1]) || "");
+    fill(document.querySelector(".profile-head .chips"), c.tags, "chip");
+
+    /* ---- stat tiers: tier badge and depth bar ---- */
+    var blocks = document.querySelectorAll(".stat-block");
+    ["ap", "speed", "end", "tech"].forEach(function (k, i) {
+      var block = blocks[i];
+      if (!block) return;
+      var val = block.querySelector(".stat__value");
+      var bar = block.querySelector(".stat__bar > i");
+      var tier = c.stats ? c.stats[k] : null;
+      if (val) { val.innerHTML = TIERS.badge(tier); val.classList.remove("ph"); }
+      if (bar) { var bo = window.CharacterLive ? CharacterLive.barPct(c, k) : null; bar.className = ""; bar.style.width = (bo != null ? bo : TIERS.pct(tier)) + "%"; }
+    });
+    var ov = averageTier(c.stats);
+    var tl = document.querySelector(".tier__letter");
+    if (tl) tl.innerHTML = ov === "—" ? "—" : TIERS.badge(ov);
+    set(document.querySelector(".tier .ph"), TIERS.name(ov));
+    set(document.querySelector(".stat-note"), TIERS.order.slice().reverse().map(function (l) { return l + " " + TIERS.info[l][0]; }).join("  ·  ") + "  ·  Unknown");
+
+    /* ---- masteries: orb + colour-matched text. Despair is one more mastery, confirmed holders only. ---- */
+    var masteryItems = (c.masteries || []).map(function (m) { return { label: m, color: MASTERY_COLOR[m] || "gray" }; });
+    if (c.despair === "Confirmed") masteryItems.push({ label: "Despair", color: "despair" });
+    var masteryUl = document.querySelector("#masteries .chips");
+    if (masteryUl) {
+      masteryUl.innerHTML = masteryItems.length
+        ? masteryItems.map(function (it) {
+            return '<li class="chip chip--mastery">' + masteryIcon(it.label, it.color) + '<span class="chip__text chip__text--' + it.color + '">' + esc(it.label) + '</span></li>';
+          }).join("")
+        : '<li class="chip">—</li>';
+    }
+
+    var oldShots = document.getElementById("masteryShots"); if (oldShots) oldShots.remove();
+    var shots = window.CharacterLive ? CharacterLive.masteryShots(c) : [], mPanel = document.querySelector("#masteries .panel");
+    if (mPanel && shots.length) {
+      mPanel.insertAdjacentHTML("beforeend", '<ul class="skill-grid" id="masteryShots" style="margin-top:16px">' + shots.map(function (m) {
+        var col = m.name === "Despair" ? "despair" : (MASTERY_COLOR[m.name] || "gray");
+        return '<li><div>' + m.imgs.map(function (u) { return '<img class="skill__img" src="' + esc(u) + '" alt="' + esc(m.name) + '" loading="lazy">'; }).join("") + '</div><p class="skill__name">' + masteryIcon(m.name, col) + " " + esc(m.name) + '</p></li>';
+      }).join("") + '</ul>');
+    }
+
+    /* ---- unique skills ---- */
+    renderSkills(c);
+
+    /* ---- summary ---- */
+    set(document.querySelector(".summary__text"), c.summary || autoSummary(c));
+
+    /* ---- battle history ---- */
+    if (c.battles && c.battles.length) {
+      var RESULT = { win: "win", loss: "loss", draw: "draw" };
+      document.querySelector("#battles .panel").innerHTML = '<ol class="battles">' + c.battles.map(function (b) {
+        var kind = RESULT[String(b.result || "").toLowerCase()] || "other";
+        return '<li class="battle">' +
+          '<span class="battle__result battle__result--' + kind + '">' + esc(b.result || "—") + '</span>' +
+          '<div><p class="battle__opponent">vs ' + esc(b.opponent || "Unknown") + '</p>' +
+          (b.note ? '<p class="battle__note">' + esc(b.note) + '</p>' : '') + '</div>' +
+          (b.chapter ? '<span class="battle__chapter">' + esc(b.chapter) + '</span>' : '') +
+          '</li>';
+      }).join("") + '</ol>';
+    }
+
+    /* ---- feats & references: each card carries its own citation, no separate evidence list ---- */
+    if (c.feats && c.feats.length) {
+      document.querySelector("#feats .grid").innerHTML = c.feats.map(function (f) {
+        return '<article class="panel feat">' +
+          (f.img ? '<img class="feat__panel" src="' + esc(f.img) + '" alt="' + esc(f.title) + '" loading="lazy">'
+                 : '<div class="img-ph feat__panel" role="img" aria-label="Manga panel placeholder"><span class="img-ph__label">Panel</span></div>') +
+          '<p class="feat__title"><strong>' + esc(f.title) + '</strong></p><p class="feat__desc">' + esc(f.desc) + '</p>' +
+          (f.source ? '<p class="feat__cite">' + esc(f.source) + '</p>' : '') +
+          '</article>';
+      }).join("");
+    }
+
+    /* ---- portrait + path symbol (confirmed holders only) ---- */
+    if (c.img) {
+      var im = document.createElement("img");
+      im.src = c.img; im.alt = c.name; im.className = "profile-head__media";
+      var ph = document.querySelector(".profile-head__media");
+      if (ph) ph.replaceWith(im);
+    }
+    var headerImgWrap = document.querySelector(".profile-head__img");
+    if (headerImgWrap) {
+      var existingPath = headerImgWrap.querySelector(".profile-head__path");
+      if (existingPath) existingPath.remove();
+      if (c.path === "confirmed") {
+        var pathEl = document.createElement("span");
+        pathEl.className = "profile-head__path";
+        pathEl.setAttribute("aria-hidden", "true");
+        pathEl.title = "Path";
+        pathEl.textContent = "♾";
+        headerImgWrap.appendChild(pathEl);
+      }
+    }
+
+    document.dispatchEvent(new Event("profile-rendered"));
+  }
+
+  /* Sections the owner switched off show a notice instead of their content. */
+  function applySections(sec) {
+    Object.keys(sec || {}).forEach(function (id) {
+      if (sec[id] !== false) return;
+      var el = document.getElementById(id); if (!el || !el.classList.contains("profile-section")) return;
+      var h = el.querySelector(".section-head"); el.innerHTML = ""; if (h) el.appendChild(h);
+      el.insertAdjacentHTML("beforeend", '<p class="notice">Disabled by admin for the meantime</p>');
+    });
+  }
+
+  /* Saved dock data: merged over the roster entry, then rendered. A character added through the dock
+     exists only in the database, so it is built from the saved data. Archived characters show "not found". */
+  var done = false;
+  function go(row) {
+    if (done) return; done = true;
+    var d = row && row.data;
+    if (row && row.status === "archived") { notFound(); return; }
+    var b = base;
+    if (!b) {
+      if (d && d.isNew) b = Object.assign({ slug: slug, stats: {}, masteries: [], skills: [], fightingStyle: [], feats: [] }, d);
+      else { notFound(); return; }
+    }
+    var c = Object.assign({}, b);
+    Object.keys(d || {}).forEach(function (k) {
+      var v = d[k];
+      if (k === "stats" || v == null || v === "" || (Array.isArray(v) && !v.length)) return;
+      c[k] = v;
+    });
+    c.stats = Object.assign({}, b.stats, (d && d.stats) || {});
+    run(c);
+    applySections(c.sections);
+  }
+  if (window.sb) {
+    var sbc = window.sb;
+    Promise.race([
+      Promise.all([
+        sbc.from("lcs_character_profiles").select("data,status").eq("slug", slug).maybeSingle().then(function (r) {
+          if (r && r.error) return sbc.from("lcs_character_profiles").select("data").eq("slug", slug).maybeSingle();   /* database not updated yet */
+          return r;
+        }),
+        sbc.from("lcs_character_groups").select("key,label,pos").then(function (r) { return r; }, function () { return {}; }),
+        sbc.from("lcs_mastery_images").select("mastery,img").then(function (r) { return r; }, function () { return {}; })
+      ]),
+      new Promise(function (r) { setTimeout(r, 1500); })
+    ]).then(function (a) {
+      if (a) { CharacterLive.setGroups(a[1] && a[1].data); CharacterLive.setMasteryImages(a[2] && a[2].data); }
+      go(a && a[0] && a[0].data);
+    }, function () { go(); });
+  } else go();
+})();
+</script>
+<script src="js/admin-dock-global.js" defer></script>
+<script src="js/admin-dock-ext.js" defer></script>
+<script src="js/admin-dock-characters.js" defer></script>
+</body>
+</html>

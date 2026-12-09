@@ -1,0 +1,85 @@
+/* =====================================================================
+   discuss.css  —  page styles for discuss.html
+   Uses only tokens from ascend-base.css (no hard-coded colours).
+   ===================================================================== */
+
+/* Context bar: shown only when someone arrives from a reply box */
+.ctx { margin-bottom: var(--gap-lg); border-color: var(--accent); }
+.ctx__lead { color: var(--muted); font-size: 14px; margin-bottom: 12px; max-width: 64ch; }
+.ctx__lead strong { color: var(--white); }
+.ctx textarea {
+  width: 100%; min-height: 96px; padding: 10px 12px; resize: vertical;
+  background: transparent; border: 1px solid var(--line); color: var(--bone);
+  line-height: 1.5;
+}
+.ctx__hint { margin-top: 8px; font-size: 13px; color: var(--muted); }
+
+/* The two flip cards */
+.join-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-lg); align-items: stretch; }
+@media (max-width: 820px) { .join-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.flip { display: grid; perspective: 1400px; }
+.flip__inner {
+  display: grid; transform-style: preserve-3d;
+  transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+.flip.is-flipped .flip__inner { transform: rotateY(180deg); }
+/* both faces share one grid cell, so the card is as tall as the taller face */
+.flip__face {
+  grid-area: 1 / 1; display: flex; flex-direction: column;
+  background: var(--solid); border: 1px solid var(--line); border-top: 4px solid var(--line);
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}
+.flip--primary .flip__face { border-top-color: var(--accent); }
+.flip__face--back { transform: rotateY(180deg); padding: 24px; gap: 18px; }
+
+/* Front: icon, name, call to action */
+.flip__front {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  gap: 18px; padding: 32px 24px 0; min-height: 360px;
+  background: transparent; border: 0; color: var(--white); text-align: center;
+}
+.flip__icon { display: grid; place-items: center; margin-top: 12px; color: var(--bone); }
+.flip__icon svg { width: clamp(96px, 16vw, 132px); height: auto; }
+.flip--primary .flip__icon { color: var(--accent); }
+.flip__name { font-size: clamp(40px, 6vw, 60px); }
+.flip__cta {
+  align-self: stretch; margin: 0 -24px; padding: 14px 24px;
+  border-top: 1px solid var(--line); color: var(--muted); font-weight: 700;
+  transition: background .15s ease, color .15s ease;
+}
+.flip__front:hover .flip__cta, .flip__front:focus-visible .flip__cta { background: var(--raise); color: var(--white); }
+
+/* Back: the details */
+.join__name { font-size: clamp(40px, 6vw, 60px); }
+.join__lead { color: var(--bone); max-width: 44ch; }
+.join__facts { border-top: 1px solid var(--line); }
+.join__facts li { padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--bone); font-size: 14px; }
+.flip__face--back .notice { margin: 0; }
+.join__cta { margin-top: auto; display: grid; gap: 8px; }
+.join__cta .btn { width: 100%; min-height: 48px; font-size: 16px; }
+.flip--primary .join__cta .btn { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.join__sub { font-size: 13px; color: var(--muted); }
+.flip__back {
+  justify-self: start; padding: 6px 0; background: none; border: 0;
+  color: var(--muted); font-size: 13px; text-decoration: underline;
+}
+.flip__back:hover { color: var(--white); }
+
+/* Rules and alternative */
+.after { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--gap-lg); margin-top: var(--gap-lg); align-items: start; }
+@media (max-width: 820px) { .after { grid-template-columns: minmax(0, 1fr); } }
+.rules li { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.rules li:last-child { border-bottom: 0; }
+.alt p { color: var(--muted); margin-bottom: 14px; font-size: 14px; }
+.alt .btn[aria-disabled="true"] { pointer-events: none; }
+
+/* Toast (confirms copy / explains problems) */
+.toast {
+  position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 24px); opacity: 0; pointer-events: none;
+  max-width: min(440px, calc(100vw - 32px)); padding: 12px 16px;
+  background: var(--white); color: var(--ink); font-weight: 500; font-size: 14px;
+  transition: opacity .18s ease, transform .18s ease; z-index: 60;
+}
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }

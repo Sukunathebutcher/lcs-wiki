@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join the discussion</title>
+  <link rel="stylesheet" href="css/ascend-base.css">
+  <link rel="stylesheet" href="css/discuss.css">
+</head>
+<body>
+  <!--
+    HOW THIS PAGE WORKS
+    1. Set your two invite links in the LINKS object in the script at the bottom.
+    2. Anyone can view this page. Joining needs a signed-in account; signed-out
+       visitors are sent to auth.html and brought back here afterwards.
+    3. Reply boxes on other pages can send people here with context, e.g.
+         discuss.html?topic=ranking&subject=Gojo&ref=vote-rankings.html%23gojo
+       topic: ranking | scaling | chapter | article | general
+       subject: free text (the character, matchup or article name)
+       ref: the page (and optional #anchor) the person was on
+       The page turns that into a ready-to-paste message and copies it when they join.
+  -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html" aria-label="Home">
+        <i class="brand__mark" aria-hidden="true"></i>
+        <span class="brand__name"></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="character-stats.html">Characters</a>
+        <a href="vote-rankings.html">Rankings</a>
+        <a href="community-threads.html">Community</a>
+        <a href="chapter-reviews.html">Chapter Reviews</a>
+        <a href="power-system.html">Power system</a>
+        <a href="Articles.html">Articles</a>
+        <a href="discuss.html" aria-current="page">Discuss</a>
+        <a href="profile.html" id="navProfile" hidden>Profile</a>
+      </nav>
+      <form class="search" role="search" action="#">
+        <input type="search" placeholder="Search (not yet active)" aria-label="Search, not yet active" disabled>
+      </form>
+    </div>
+  </header>
+
+  <main id="main" class="wrap page">
+    <header class="page-head">
+      <h1 class="display title-xl">Join the discussion</h1>
+      <p class="page-head__lead">Argue rankings, settle scaling debates and talk about the latest chapter with other readers. Pick where you want to chat.</p>
+    </header>
+
+    <!-- Shown only when the visitor arrives from a reply box on another page -->
+    <section class="panel ctx" id="ctx" aria-labelledby="ctxTitle" hidden>
+      <h2 class="section-head"><span class="section-head__title" id="ctxTitle">Your message</span></h2>
+      <p class="ctx__lead" id="ctxLead"></p>
+      <label class="sr-only" for="ctxText">Message to paste into the chat</label>
+      <textarea id="ctxText"></textarea>
+      <p class="ctx__hint">When you press Join, this is copied to your clipboard. Paste it into the chat once you're in. Add your own take above if you like.</p>
+    </section>
+
+    <section class="join-grid" aria-label="Where to chat">
+      <div class="flip flip--primary" data-flip>
+        <div class="flip__inner">
+          <div class="flip__face flip__face--front">
+            <button type="button" class="flip__front" data-open aria-expanded="false" aria-label="Discord. Click to open">
+              <span class="flip__icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" focusable="false"><path fill="currentColor" d="M52 14c-4-2-8-3-12-3.6l-1.1 2.2c-4.5-.7-9.3-.7-13.8 0L24 10.400C20 11 16 12 12 14 4.500 25 2.500 36 3.500 46.800c4.700 3.500 9.300 5.600 13.800 7l3-4.900c-1.700-.6-3.300-1.400-4.800-2.400l1.200-1c9.200 4.300 19.200 4.300 28.300 0l1.200 1c-1.500 1-3.100 1.800-4.800 2.400l3 4.900c4.500-1.400 9.100-3.500 13.800-7C61.700 33.700 58.300 22.800 52 14ZM23.500 40.200c-2.800 0-5-2.500-5-5.600s2.200-5.600 5-5.600 5.100 2.500 5 5.600c0 3.100-2.200 5.600-5 5.600Zm17 0c-2.800 0-5-2.500-5-5.600s2.200-5.600 5-5.600 5.100 2.500 5 5.600c0 3.100-2.200 5.600-5 5.600Z"/></svg>
+              </span>
+              <span class="display flip__name">Discord</span>
+              <span class="flip__cta">Click to open</span>
+            </button>
+          </div>
+          <article class="flip__face flip__face--back" inert>
+            <h2 class="display join__name">Discord</h2>
+            <p class="join__lead">Our main community server, with a separate channel for each topic so debates stay easy to follow.</p>
+            <ul class="join__facts">
+              <li>Channels for rankings, scaling, chapter reviews and articles</li>
+              <li>Shows your username, not your phone number</li>
+              <li>Best for long debates and picking up an old argument</li>
+            </ul>
+            <div class="join__cta">
+              <button type="button" class="btn" data-join="discord">Join Discord</button>
+              <p class="join__sub" data-sub>Opens in a new tab.</p>
+              <button type="button" class="flip__back" data-close>Back</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="flip" data-flip>
+        <div class="flip__inner">
+          <div class="flip__face flip__face--front">
+            <button type="button" class="flip__front" data-open aria-expanded="false" aria-label="WhatsApp. Click to open">
+              <span class="flip__icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" focusable="false"><path fill="currentColor" d="M32 5C17.100 5 5 17.100 5 32c0 4.800 1.300 9.400 3.600 13.400L5 59l13.900-3.500A26.900 26.900 0 0 0 32 59c14.900 0 27-12.100 27-27S46.900 5 32 5Zm0 48.500c-4.100 0-8-1.200-11.300-3.300l-.8-.5-8.200 2.100 2.200-8-.5-.8A21.400 21.400 0 0 1 10.500 32C10.500 20.200 20.200 10.500 32 10.500S53.500 20.200 53.500 32 43.800 53.500 32 53.500Zm11.800-16c-.6-.3-3.800-1.900-4.400-2.100-.6-.2-1-.3-1.400.3-.4.600-1.700 2.100-2.100 2.500-.4.400-.8.500-1.400.2-3.800-1.900-6.300-3.400-8.800-7.700-.7-1.100.7-1.100 1.900-3.600.2-.4.100-.8-.1-1.100-.2-.3-1.400-3.400-1.900-4.600-.5-1.200-1-1-1.400-1h-1.200c-.4 0-1.100.2-1.700.8-.6.600-2.200 2.100-2.200 5.200s2.300 6 2.600 6.500c.3.400 4.400 6.700 10.600 9.400 3.900 1.700 5.400 1.800 7.400 1.500 1.200-.2 3.800-1.500 4.300-3 .5-1.500.5-2.700.4-3-.2-.3-.6-.4-1.300-.8Z"/></svg>
+              </span>
+              <span class="display flip__name">WhatsApp</span>
+              <span class="flip__cta">Click to open</span>
+            </button>
+          </div>
+          <article class="flip__face flip__face--back" inert>
+            <h2 class="display join__name">WhatsApp</h2>
+            <p class="join__lead">One general group chat for quick back-and-forth and updates when new chapters land.</p>
+            <ul class="join__facts">
+              <li>One group for every topic</li>
+              <li>Quick to use if you're already on WhatsApp</li>
+              <li>Best for short chat rather than long debates</li>
+            </ul>
+            <p class="notice"><strong>Before you join:</strong> other members can see your phone number in a WhatsApp group. Use Discord if you'd rather stay private.</p>
+            <div class="join__cta">
+              <button type="button" class="btn btn--ghost" data-join="whatsapp">Join WhatsApp</button>
+              <p class="join__sub" data-sub>Opens in a new tab.</p>
+              <button type="button" class="flip__back" data-close>Back</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="after">
+      <section class="panel" aria-labelledby="rulesTitle">
+        <h2 class="section-head"><span class="section-head__title" id="rulesTitle">Community rules</span></h2>
+        <ol class="rules">
+          <li class="ph">[Rule 1]</li>
+          <li class="ph">[Rule 2]</li>
+          <li class="ph">[Rule 3]</li>
+          <li class="ph">[Rule 4]</li>
+        </ol>
+      </section>
+      <section class="panel alt" aria-labelledby="altTitle">
+        <h2 class="section-head"><span class="section-head__title" id="altTitle">Prefer to stay on the site?</span><span class="status">Coming soon</span></h2>
+        <p>Community threads will keep discussions on the wiki, so past conversations are easy to find again.</p>
+        <span class="btn btn--ghost" role="link" aria-disabled="true">Open community threads</span>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p class="ph">[Footer tagline]</p>
+      <nav class="footer-nav" aria-label="Footer"><a href="index.html">Home</a><a href="character-stats.html">Characters</a><a href="vote-rankings.html">Rankings</a><a href="community-threads.html">Community</a><a href="chapter-reviews.html">Chapter Reviews</a><a href="power-system.html">Power system</a><a href="discuss.html">Discuss</a></nav>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0/dist/umd/supabase.js"></script>
+<script src="css/supabase-client.js"></script>
+<script src="css/auth-state.js"></script>
+<script src="js/admin-dock-global.js" defer></script>
+<script>
+(function () {
+  /* ===== 1. SET YOUR INVITE LINKS HERE ===== */
+  var LINKS = {
+    discord:  'https://discord.gg/PLACEHOLDER',
+    whatsapp: 'https://chat.whatsapp.com/PLACEHOLDER'
+  };
+  var NAMES = { discord: 'Discord', whatsapp: 'WhatsApp' };
+  var TOPICS = { ranking: 'a ranking', scaling: 'a scaling debate', chapter: 'a chapter review', article: 'an article', general: 'the wiki' };
+  var STASH = 'lcs_discuss_ctx';
+
+  var signedIn = false;
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ===== 2. TOAST ===== */
+  var toastTimer;
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.add('is-on');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('is-on'); }, 4500);
+  }
+
+  /* ===== 3. CONTEXT (arrives from a reply box on another page) ===== */
+  function cleanText(s, max) { return String(s || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max); }
+  function readContext() {
+    var p = new URLSearchParams(location.search);
+    var fromUrl = { topic: p.get('topic'), subject: p.get('subject'), ref: p.get('ref') };
+    if (fromUrl.topic || fromUrl.subject || fromUrl.ref) return fromUrl;
+    try { return JSON.parse(sessionStorage.getItem(STASH) || 'null'); } catch (e) { return null; }
+  }
+  function refToUrl(ref) {
+    /* only same-site pages like  vote-rankings.html#gojo  are accepted */
+    if (!/^[\w\-.\/]+\.html(#[\w\-]+)?$/.test(ref || '')) return '';
+    return location.origin + location.pathname.replace(/[^/]*$/, '') + ref.replace(/^\//, '');
+  }
+  function buildMessage(c) {
+    var topic = TOPICS[c.topic] ? c.topic : 'general';
+    var subject = cleanText(c.subject, 80);
+    var url = refToUrl(c.ref);
+    var line = 'I want to talk about ' + TOPICS[topic] + (subject ? ': ' + subject : '') + '.';
+    return url ? line + '\n' + url : line;
+  }
+  var ctx = readContext();
+  if (ctx && (ctx.topic || ctx.subject || ctx.ref)) {
+    var topic = TOPICS[ctx.topic] ? ctx.topic : 'general';
+    var subject = cleanText(ctx.subject, 80);
+    $('ctxLead').innerHTML = 'You were looking at <strong></strong>. We\u2019ve written a message so people in the chat know what you want to discuss.';
+    $('ctxLead').querySelector('strong').textContent = subject ? subject : TOPICS[topic];
+    $('ctxText').value = buildMessage(ctx);
+    $('ctx').hidden = false;
+  }
+
+  /* ===== 4. SIGNED-IN STATE ===== */
+  function render() {
+    document.querySelectorAll('[data-join]').forEach(function (b) {
+      var n = NAMES[b.dataset.join];
+      b.textContent = signedIn ? 'Join ' + n : 'Sign in to join ' + n;
+    });
+    document.querySelectorAll('[data-sub]').forEach(function (s) {
+      s.innerHTML = signedIn ? 'Opens in a new tab.' : 'You need a free account to join. We\u2019ll bring you back here afterwards.';
+    });
+  }
+  render();
+  (window.authReady || Promise.resolve()).then(function () {
+    return window.sb && window.sb.auth.getSession();
+  }).then(function (r) {
+    if (r && r.data && r.data.session) {
+      signedIn = true;
+      var l = $('navProfile'); if (l) l.hidden = false;
+    }
+    render();
+  });
+
+  /* ===== 5. CLICK HANDLER ===== */
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (ok, fail) {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? ok() : fail(); } catch (e) { fail(e); }
+      document.body.removeChild(ta);
+    });
+  }
+  document.querySelectorAll('[data-join]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.dataset.join, link = LINKS[key];
+
+      if (!signedIn) {
+        /* auth.html only accepts a plain page name for ?next, so keep the context in this tab */
+        try { if (!$('ctx').hidden) sessionStorage.setItem(STASH, JSON.stringify({ topic: ctx.topic, subject: ctx.subject, ref: ctx.ref })); } catch (e) {}
+        location.href = 'auth.html?next=discuss.html#login';
+        return;
+      }
+      if (!link || /PLACEHOLDER/.test(link)) { toast('The ' + NAMES[key] + ' invite link isn\u2019t set up yet. Please check back soon.'); return; }
+
+      var text = $('ctx').hidden ? '' : $('ctxText').value.trim();
+      var open = function () { window.open(link, '_blank', 'noopener'); };
+      if (!text) { open(); return; }
+      copy(text).then(function () {
+        toast('Copied. Paste it in the chat once you\u2019re in.');
+        open();
+      }, function () {
+        toast('Couldn\u2019t copy automatically. Select the message above and copy it yourself.');
+        open();
+      });
+    });
+  });
+  /* ===== 6. FLIP CARDS ===== */
+  document.querySelectorAll('[data-flip]').forEach(function (card) {
+    var front = card.querySelector('.flip__face--front');
+    var back = card.querySelector('.flip__face--back');
+    var openBtn = card.querySelector('[data-open]');
+    var closeBtn = card.querySelector('[data-close]');
+    function setFlipped(on) {
+      card.classList.toggle('is-flipped', on);
+      openBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (on) { front.setAttribute('inert', ''); back.removeAttribute('inert'); closeBtn.focus({ preventScroll: true }); }
+      else { back.setAttribute('inert', ''); front.removeAttribute('inert'); openBtn.focus({ preventScroll: true }); }
+    }
+    openBtn.addEventListener('click', function () { setFlipped(true); });
+    closeBtn.addEventListener('click', function () { setFlipped(false); });
+    card.addEventListener('keydown', function (e) { if (e.key === 'Escape' && card.classList.contains('is-flipped')) setFlipped(false); });
+  });
+})();
+</script>
+</body>
+</html>

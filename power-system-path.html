@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PATH | Power system</title>
+  <link rel="stylesheet" href="css/ascend-base.css">
+  <link rel="stylesheet" href="css/power-system.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html" aria-label="Home">
+        <i class="brand__mark" aria-hidden="true"></i>
+        <span class="brand__name"></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="character-stats.html">Characters</a>
+        <a href="vote-rankings.html">Rankings</a>
+        <a href="community-threads.html">Community</a>
+        <a href="chapter-reviews.html">Chapter Reviews</a>
+        <a href="power-system.html" aria-current="page">Power system</a>
+        <a href="Articles.html">Articles</a>
+        <a href="profile.html" id="navProfile" hidden>Profile</a>
+      </nav>
+      <form class="search" role="search" action="#">
+        <input type="search" placeholder="Search (not yet active)" aria-label="Search, not yet active" disabled>
+      </form>
+    </div>
+  </header>
+
+  <main id="main" class="wrap page">
+    <header class="page-head">
+      <a class="section-head__link" href="power-system.html">&#8249; Power system</a>
+      <h1 class="display title-xl">PATH</h1>
+      <p class="page-head__lead ph">[Short description]</p>
+    </header>
+    <div class="img-ph ps-card__media ps-detail__media">
+      <span class="img-ph__label">PATH image</span>
+      <img src="images/power-system/path.webp" alt="" width="1600" height="1000" decoding="async" onerror="this.remove()">
+    </div>
+    <div class="panel ps-detail__text"><p class="ph">[Entry text for PATH]</p></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p class="ph">[Footer tagline]</p>
+      <nav class="footer-nav" aria-label="Footer"><a href="index.html">Home</a><a href="character-stats.html">Characters</a><a href="vote-rankings.html">Rankings</a><a href="community-threads.html">Community</a><a href="chapter-reviews.html">Chapter Reviews</a><a href="power-system.html">Power system</a></nav>
+    </div>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0/dist/umd/supabase.js"></script>
+<script src="css/supabase-client.js"></script>
+<script src="css/auth-state.js"></script>
+<script src="js/admin-dock-global.js" defer></script>
+<script>
+/* Show Profile nav link when user is signed in */
+(window.authReady || Promise.resolve()).then(function () {
+  return window.sb && window.sb.auth.getSession();
+}).then(function (r) {
+  if (r && r.data && r.data.session) {
+    var l = document.getElementById('navProfile');
+    if (l) l.hidden = false;
+  }
+});
+</script>
+</body>
+</html>

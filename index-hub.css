@@ -1,0 +1,27 @@
+/* Home page hub sections. Uses the colours and fonts from ascend-base.css; borders and fills are
+   neutral so they work on both the dark and light page themes. */
+.hub, .hub-join { margin-top: 40px; }
+.hub [hidden], .hub-join [hidden] { display: none !important; }
+
+.hub-grid { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.hub-tile { display: flex; flex-direction: column; gap: 6px; height: 100%; box-sizing: border-box;
+  padding: 16px 18px; border: 1px solid rgba(128,128,128,.3); border-radius: 6px;
+  background: rgba(128,128,128,.06); color: inherit; text-decoration: none;
+  transition: border-color .15s, background-color .15s; }
+.hub-tile:hover, .hub-tile:focus-visible { border-color: currentColor; background: rgba(128,128,128,.13); }
+.hub-tile:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.hub-tile strong { font-size: 1.05rem; line-height: 1.3; }
+.hub-tile span { font-size: .9rem; line-height: 1.5; opacity: .78; }
+.hub-tile .hub-tag { align-self: flex-start; font-size: .75rem; opacity: 1; padding: 1px 8px;
+  border: 1px solid rgba(128,128,128,.5); border-radius: 999px; }
+
+.hub-join { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: stretch; }
+.hub-join .panel > p { margin: 0 0 12px; line-height: 1.55; max-width: 62ch; }
+.hub-list { margin: 0 0 16px; padding-left: 1.1em; line-height: 1.55; }
+.hub-list li + li { margin-top: 6px; }
+.hub-fine { margin: 14px 0 0; font-size: .88rem; opacity: .75; }
+.hub-fine a { color: inherit; text-decoration: underline; }
+.hub-note { margin: 12px 0 0; font-size: .88rem; opacity: .75; line-height: 1.5; }
+.hub-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.hub-link { font-size: .88rem; color: inherit; text-decoration: underline; }

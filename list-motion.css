@@ -1,0 +1,26 @@
+/* =====================================================================
+   list-motion.css  —  one shared entrance animation for every list
+   Rows slide in from the LEFT (same direction as the homepage slideshow),
+   one after another. Works with js/list-motion.js, which adds the .lm
+   class and the --i row number. Switched off for visitors who ask their
+   device for reduced motion, and the lists stay fully visible without
+   JavaScript.
+   Tune it here:  speed .6s  |  row gap 55ms  |  slide distance 28px
+   ===================================================================== */
+
+:root { --lm-ease: cubic-bezier(.65, 0, .35, 1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* before the list is on screen: rows wait invisibly */
+  .js .lm:not(.lm-in) > li { opacity: 0; }
+
+  /* once it is on screen: rows slide in one by one (max 14 steps of delay) */
+  .js .lm.lm-in > li {
+    animation: lm-slide .6s var(--lm-ease) backwards;
+    animation-delay: calc(min(var(--i, 0), 14) * 55ms);
+  }
+  @keyframes lm-slide {
+    from { opacity: 0; transform: translateX(-28px); }
+    to   { opacity: 1; transform: none; }
+  }
+}

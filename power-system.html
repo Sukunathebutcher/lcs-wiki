@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Power system</title>
+  <link rel="stylesheet" href="css/ascend-base.css">
+  <link rel="stylesheet" href="css/power-system.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html" aria-label="Home">
+        <i class="brand__mark" aria-hidden="true"></i>
+        <span class="brand__name"></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="character-stats.html">Characters</a>
+        <a href="vote-rankings.html">Rankings</a>
+        <a href="community-threads.html">Community</a>
+        <a href="chapter-reviews.html">Chapter Reviews</a>
+        <a href="power-system.html" aria-current="page">Power system</a>
+        <a href="Articles.html">Articles</a>
+        <a href="profile.html" id="navProfile" hidden>Profile</a>
+      </nav>
+      <form class="search" role="search" action="#">
+        <input type="search" placeholder="Search (not yet active)" aria-label="Search, not yet active" disabled>
+      </form>
+    </div>
+  </header>
+  <!--
+    IMAGES: each card looks for images/power-system/<term-name>.webp (for example images/power-system/ultra-instinct.webp).
+    The PATH slider looks for path-1.webp to path-4.webp in the same folder. To add a slide, copy one <img class="ps-slide"> line.
+    Best quality: export cards at 1600 x 1000 px (16:10) and PATH slides at 2100 x 900 px (21:9). Any size works; the box crops to fit and never stretches.
+    To change which part of a picture stays visible, set style="--focus: 50% 20%" on the card's <article>.
+    LINKS: every card opens power-system-<term-name>.html. Each of those pages is already created with the same template.
+  -->
+  <main id="main" class="wrap page">
+    <header class="page-head">
+      <h1 class="display title-xl">Power system</h1>
+      <p class="page-head__lead">Every fighting term in Lookism, one card each. Open a card to read the full entry.</p>
+    </header>
+
+    <section class="ps-grid" aria-label="Fighting terms">
+      <article class="ps-card ps-card--feature" id="path">
+        <div class="img-ph ps-card__media">
+          <span class="img-ph__label">PATH slider placeholder</span>
+          <div class="ps-slider" id="pathSlider" role="group" aria-roledescription="carousel" aria-label="PATH images">
+            <img class="ps-slide" src="images/power-system/path-1.webp" alt="" width="2100" height="900" decoding="async" onerror="this.remove()">
+            <img class="ps-slide" src="images/power-system/path-2.webp" alt="" width="2100" height="900" decoding="async" onerror="this.remove()">
+            <img class="ps-slide" src="images/power-system/path-3.webp" alt="" width="2100" height="900" decoding="async" onerror="this.remove()">
+            <img class="ps-slide" src="images/power-system/path-4.webp" alt="" width="2100" height="900" decoding="async" onerror="this.remove()">
+          </div>
+          <button type="button" class="ps-nav ps-nav--prev" id="pathPrev" aria-label="Previous image">&#8249;</button>
+          <button type="button" class="ps-nav ps-nav--next" id="pathNext" aria-label="Next image">&#8250;</button>
+          <div class="ps-dots" id="pathDots"></div>
+        </div>
+        <div class="ps-card__body">
+          <h2 class="display ps-card__title"><a class="ps-card__link" href="power-system-path.html">PATH</a></h2>
+          <span class="ph">[Short description]</span>
+        </div>
+      </article>
+      <article class="ps-card" id="analgesia">
+        <a class="ps-card__link" href="power-system-analgesia.html">
+          <span class="img-ph ps-card__media">
+            <span class="img-ph__label">Analgesia image</span>
+            <img src="images/power-system/analgesia.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </span>
+          <span class="ps-card__body">
+            <h2 class="display ps-card__title">Analgesia</h2>
+            <span class="ph">[Short description]</span>
+          </span>
+        </a>
+      </article>
+      <article class="ps-card" id="beast-mode">
+        <a class="ps-card__link" href="power-system-beast-mode.html">
+          <span class="img-ph ps-card__media">
+            <span class="img-ph__label">Beast Mode image</span>
+            <img src="images/power-system/beast-mode.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </span>
+          <span class="ps-card__body">
+            <h2 class="display ps-card__title">Beast Mode</h2>
+            <span class="ph">[Short description]</span>
+          </span>
+        </a>
+      </article>
+      <article class="ps-card" id="brekdak-s-forbidden-techniques">
+        <a class="ps-card__link" href="power-system-brekdak-s-forbidden-techniques.html">
+          <span class="img-ph ps-card__media">
+            <span class="img-ph__label">Brekdak&#39;s Forbidden Techniques image</span>
+            <img src="images/power-system/brekdak-s-forbidden-techniques.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </span>
+          <span class="ps-card__body">
+            <h2 class="display ps-card__title">Brekdak&#39;s Forbidden Techniques</h2>
+            <span class="ph">[Short description]</span>
+          </span>
+        </a>
+      </article>
+      <article class="ps-card" id="copy">
+        <a class="ps-card__link" href="power-system-copy.html">
+          <span class="img-ph ps-card__media">
+            <span class="img-ph__label">Copy image</span>
+            <img src="images/power-system/copy.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </span>
+          <span class="ps-card__body">
+            <h2 class="display ps-card__title">Copy</h2>
+            <span class="ph">[Short description]</span>
+          </span>
+        </a>
+      </article>
+      <article class="ps-card" id="cqc">
+        <a class="ps-card__link" href="power-system-cqc.html">
+          <span class="img-ph ps-card__media">
+            <span class="img-ph__label">CQC image</span>
+            <img src="images/power-system/cqc.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </span>
+          <span class="ps-card__body">
+            <h2 class="display ps-card__title">CQC</h2>
+            <span class="ph">[Short description]</span>
+          </span>
+        </a>
+      </article>
+      <article class="ps-card" id="invisible-attacks">
+        <a class="ps-card__link" href="power-system-invisible-attacks.html">
+          <span class="img-ph ps-card__media">
+            <span class="img-ph__label">Invisible Attacks image</span>
+            <img src="images/power-system/invisible-attacks.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </span>
+          <span class="ps-card__body">
+            <h2 class="display ps-card__title">Invisible Attacks</h2>
+            <span class="ph">[Short description]</span>
+          </span>
+        </a>
+      </article>
+      <article class="ps-card" id="iron-boxing">
+        <a class="ps-card__link" href="power-system-iron-boxing.html">
+          <span class="img-ph ps-card__media">
+            <span class="img-ph__label">Iron Boxing image</span>
+            <img src="images/power-system/iron-boxing.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </span>
+          <span class="ps-card__body">
+            <h2 class="display ps-card__title">Iron Boxing</h2>
+            <span class="ph">[Short description]</span>
+          </span>
+        </a>
+      </article>
+      <article class="ps-card" id="magami-style-kyokushin-karate">
+        <a class="ps-card__link" href="power-system-magami-style-kyokushin-karate.html">
+          <span class="img-ph ps-card__media">
+            <span class="img-ph__label">Magami-style Kyokushin Karate image</span>
+            <img src="images/power-system/magami-style-kyokushin-karate.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </span>
+          <span class="ps-card__body">
+            <h2 class="display ps-card__title">Magami-style Kyokushin Karate</h2>
+            <span class="ph">[Short description]</span>
+          </span>
+        </a>
+      </article>
+      <article class="ps-card" id="mastery">
+        <a class="ps-card__link" href="power-system-mastery.html">
+          <span class="img-ph ps-card__media">
+            <span class="img-ph__label">Mastery image</span>
+            <img src="images/power-system/mastery.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </span>
+          <span class="ps-card__body">
+            <h2 class="display ps-card__title">Mastery</h2>
+            <span class="ph">[Short description]</span>
+          </span>
+        </a>
+      </article>
+      <article class="ps-card" id="moonlight-style">
+        <a class="ps-card__link" href="power-system-moonlight-style.html">
+          <span class="img-ph ps-card__media">
+            <span class="img-ph__label">Moonlight Style image</span>
+            <img src="images/power-system/moonlight-style.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </span>
+          <span class="ps-card__body">
+            <h2 class="display ps-card__title">Moonlight Style</h2>
+            <span class="ph">[Short description]</span>
+          </span>
+        </a>
+      </article>
+      <article class="ps-card" id="mujin-jin-style-ssireum">
+        <a class="ps-card__link" href="power-system-mujin-jin-style-ssireum.html">
+          <span class="img-ph ps-card__media">
+            <span class="img-ph__label">Mujin Jin-style Ssireum image</span>
+            <img src="images/power-system/mujin-jin-style-ssireum.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </span>
+          <span class="ps-card__body">
+            <h2 class="display ps-card__title">Mujin Jin-style Ssireum</h2>
+            <span class="ph">[Short description]</span>
+          </span>
+        </a>
+      </article>
+      <article class="ps-card" id="obsidian-skeleton">
+        <a class="ps-card__link" href="power-system-obsidian-skeleton.html">
+          <span class="img-ph ps-card__media">
+            <span class="img-ph__label">Obsidian Skeleton image</span>
+            <img src="images/power-system/obsidian-skeleton.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </span>
+          <span class="ps-card__body">
+            <h2 class="display ps-card__title">Obsidian Skeleton</h2>
+            <span class="ph">[Short description]</span>
+          </span>
+        </a>
+      </article>
+      <article class="ps-card" id="one-s-own-path">
+        <a class="ps-card__link" href="power-system-one-s-own-path.html">
+          <span class="img-ph ps-card__media">
+            <span class="img-ph__label">One&#39;s Own Path image</span>
+            <img src="images/power-system/one-s-own-path.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </span>
+          <span class="ps-card__body">
+            <h2 class="display ps-card__title">One&#39;s Own Path</h2>
+            <span class="ph">[Short description]</span>
+          </span>
+        </a>
+      </article>
+      <article class="ps-card" id="overcome">
+        <a class="ps-card__link" href="power-system-overcome.html">
+          <span class="img-ph ps-card__media">
+            <span class="img-ph__label">Overcome image</span>
+            <img src="images/power-system/overcome.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </span>
+          <span class="ps-card__body">
+            <h2 class="display ps-card__title">Overcome</h2>
+            <span class="ph">[Short description]</span>
+          </span>
+        </a>
+      </article>
+      <article class="ps-card" id="resolve">
+        <a class="ps-card__link" href="power-system-resolve.html">
+          <span class="img-ph ps-card__media">
+            <span class="img-ph__label">Resolve image</span>
+            <img src="images/power-system/resolve.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </span>
+          <span class="ps-card__body">
+            <h2 class="display ps-card__title">Resolve</h2>
+            <span class="ph">[Short description]</span>
+          </span>
+        </a>
+      </article>
+      <article class="ps-card" id="self-loathing">
+        <a class="ps-card__link" href="power-system-self-loathing.html">
+          <span class="img-ph ps-card__media">
+            <span class="img-ph__label">Self-Loathing image</span>
+            <img src="images/power-system/self-loathing.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </span>
+          <span class="ps-card__body">
+            <h2 class="display ps-card__title">Self-Loathing</h2>
+            <span class="ph">[Short description]</span>
+          </span>
+        </a>
+      </article>
+      <article class="ps-card" id="two-bodies">
+        <a class="ps-card__link" href="power-system-two-bodies.html">
+          <span class="img-ph ps-card__media">
+            <span class="img-ph__label">Two Bodies image</span>
+            <img src="images/power-system/two-bodies.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </span>
+          <span class="ps-card__body">
+            <h2 class="display ps-card__title">Two Bodies</h2>
+            <span class="ph">[Short description]</span>
+          </span>
+        </a>
+      </article>
+      <article class="ps-card" id="ultra-instinct">
+        <a class="ps-card__link" href="power-system-ultra-instinct.html">
+          <span class="img-ph ps-card__media">
+            <span class="img-ph__label">Ultra-Instinct image</span>
+            <img src="images/power-system/ultra-instinct.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </span>
+          <span class="ps-card__body">
+            <h2 class="display ps-card__title">Ultra-Instinct</h2>
+            <span class="ph">[Short description]</span>
+          </span>
+        </a>
+      </article>
+      <article class="ps-card" id="yamazaki-style-kyokushin-karate">
+        <a class="ps-card__link" href="power-system-yamazaki-style-kyokushin-karate.html">
+          <span class="img-ph ps-card__media">
+            <span class="img-ph__label">Yamazaki-style Kyokushin Karate image</span>
+            <img src="images/power-system/yamazaki-style-kyokushin-karate.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" onerror="this.remove()">
+          </span>
+          <span class="ps-card__body">
+            <h2 class="display ps-card__title">Yamazaki-style Kyokushin Karate</h2>
+            <span class="ph">[Short description]</span>
+          </span>
+        </a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p class="ph">[Footer tagline]</p>
+      <nav class="footer-nav" aria-label="Footer"><a href="index.html">Home</a><a href="character-stats.html">Characters</a><a href="vote-rankings.html">Rankings</a><a href="community-threads.html">Community</a><a href="chapter-reviews.html">Chapter Reviews</a><a href="power-system.html">Power system</a></nav>
+    </div>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0/dist/umd/supabase.js"></script>
+<script src="css/supabase-client.js"></script>
+<script src="css/auth-state.js"></script>
+<script src="js/admin-dock-global.js" defer></script>
+<script>
+/* Show Profile nav link when user is signed in */
+(window.authReady || Promise.resolve()).then(function () {
+  return window.sb && window.sb.auth.getSession();
+}).then(function (r) {
+  if (r && r.data && r.data.session) {
+    var l = document.getElementById('navProfile');
+    if (l) l.hidden = false;
+  }
+});
+</script>
+<script>
+/* PATH slider: crossfade, arrows, dots, auto-advance (paused on hover/focus, off if reduced motion) */
+window.addEventListener('load', function () {
+  var box = document.getElementById('pathSlider'); if (!box) return;
+  var media = box.parentNode, slides = [].slice.call(box.querySelectorAll('.ps-slide')), dots = document.getElementById('pathDots');
+  if (slides.length < 2) { media.classList.add('ps-media--single'); if (slides[0]) slides[0].classList.add('is-active'); return; }
+  var cur = 0, timer, still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  slides.forEach(function (s, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Show image ' + (i + 1));
+    b.onclick = function () { go(i); restart(); }; dots.appendChild(b);
+  });
+  function go(n) {
+    slides[cur].classList.remove('is-active'); dots.children[cur].classList.remove('is-active');
+    cur = (n + slides.length) % slides.length;
+    slides[cur].classList.add('is-active'); dots.children[cur].classList.add('is-active');
+  }
+  function restart() { clearInterval(timer); if (!still) timer = setInterval(function () { if (!document.hidden) go(cur + 1); }, 5000); }
+  document.getElementById('pathPrev').onclick = function () { go(cur - 1); restart(); };
+  document.getElementById('pathNext').onclick = function () { go(cur + 1); restart(); };
+  ['mouseenter', 'focusin'].forEach(function (e) { media.parentNode.addEventListener(e, function () { clearInterval(timer); }); });
+  ['mouseleave', 'focusout'].forEach(function (e) { media.parentNode.addEventListener(e, restart); });
+  go(0); restart();
+});
+</script>
+</body>
+</html>

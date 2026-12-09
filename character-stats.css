@@ -1,0 +1,41 @@
+/* characters.css: character list, grouped by generation and gang, flip cards */
+
+.char-group { margin-top: var(--gap-lg); }
+.char-gen { margin: 0 0 4px; }
+.char-gang { margin: 20px 0 12px; }
+.char-grid { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+
+/* Card: two faces in a 3D scene; the inner layer pans around the Y axis */
+.flip { perspective: 1200px; aspect-ratio: 2 / 3; min-height: 250px; }
+.flip__inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 1.2s cubic-bezier(.45, .05, .2, 1); }
+.flip.is-flipped .flip__inner { transform: rotateY(180deg); }
+
+.flip__face { position: absolute; inset: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: rgba(127, 127, 127, .1); }
+.flip__front { padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.flip__back { transform: rotateY(180deg); padding: 8px; gap: 6px; overflow-y: auto; }
+
+/* Front: image fills the card, name sits at the top */
+.flip__front .img-ph, .flip__front img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.flip__name { position: relative; z-index: 1; margin: 0; padding: 8px 8px 22px; font-size: 14px; line-height: 1.2; background: linear-gradient(rgba(0, 0, 0, .75), transparent); color: #fff; }
+
+/* Back: name, four stat tiers, ability lists, read more pinned to the bottom */
+.flip__head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.flip__head h3 { margin: 0; font-size: 13px; }
+.flip__turn { font: inherit; font-size: 10px; color: var(--muted); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.flip__tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 0; }
+.flip__tiers div { padding: 3px 5px; background: rgba(127, 127, 127, .1); border-radius: 4px; }
+.flip__tiers dt { font-size: 9px; line-height: 1.2; color: var(--muted); }
+.flip__tiers dd { margin: 0; font-size: 13px; }
+.flip__back .label { margin: 0 0 2px; font-size: 9px; }
+.flip__back .chip { font-size: 10px; padding: 1px 6px; }
+.flip__more { margin-top: auto; display: block; text-align: center; padding: 6px 8px; font-size: 11px; border: 1px solid currentColor; border-radius: 5px; color: inherit; text-decoration: none; }
+.flip__more:hover, .flip__more:focus-visible { background: currentColor; }
+.flip__more:hover span, .flip__more:focus-visible span { color: Canvas; }
+
+.flip :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .flip__inner { transition-duration: .01s; } }
+
+/* Character title: smaller line under the name on the card front and back.
+   Colours come from the ascend-base tokens, so restyling the site restyles this. */
+.flip__title { display: block; margin: 2px 0 0; font-family: var(--f-body); font-size: 11px; font-weight: 500; line-height: 1.2; letter-spacing: .02em; color: var(--bone); opacity: .85; }
+.flip__head .flip__title { font-size: 10px; color: var(--muted); opacity: 1; }

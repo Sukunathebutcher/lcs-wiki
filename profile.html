@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Profile</title>
+  <link rel="stylesheet" href="css/ascend-base.css">
+  <link rel="stylesheet" href="css/auth.css"> <!-- shared: password boxes and the stan pop-up -->
+  <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html" aria-label="Home">
+        <i class="brand__mark" aria-hidden="true"></i>
+        <span class="brand__name"></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="character-stats.html">Characters</a>
+        <a href="vote-rankings.html">Rankings</a>
+        <a href="community-threads.html">Community</a>
+        <a href="chapter-reviews.html">Chapter Reviews</a>
+        <a href="Articles.html">Articles</a>
+        <a href="profile.html" aria-current="page">Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap page pf">
+    <div class="pf-notice" id="pNotice" role="status" hidden><span id="pNoticeText"></span><button type="button" id="pNoticeClose" aria-label="Dismiss">&times;</button></div>
+
+    <div class="pf-layout">
+
+      <!-- ── Identity card ── -->
+      <aside class="pf-card pf-id" aria-label="Your profile">
+        <div class="pf-cover" aria-hidden="true"></div>
+        <div class="pf-id__body">
+          <div class="pf-avatar"><img id="pAvatar" alt="" hidden><span id="pAvatarFallback" aria-hidden="true">?</span></div>
+          <h1 class="pf-name" id="pUsername">Loading&hellip;</h1>
+          <p class="pf-role"><span id="pRole">Member</span><span class="pf-badge" id="pBadge" hidden>Admin</span></p>
+        </div>
+
+        <dl class="pf-facts">
+          <div><dt>Joined</dt><dd id="pJoined">&mdash;</dd></div>
+          <div><dt>Email</dt><dd id="pEmail">&mdash;</dd></div>
+          <div><dt>Rankings</dt><dd id="pRankCount">&mdash;</dd></div>
+        </dl>
+
+        <!-- who they stan: directly below their information -->
+        <div class="pf-stan" id="pStan">
+          <p class="pf-stan__label">Heavily stans</p>
+          <a class="pf-stan__who" id="pStanWho" href="#" hidden>
+            <span class="pf-stan__img"><img id="pStanImg" alt=""></span>
+            <span class="pf-stan__name" id="pStanName"></span>
+          </a>
+          <button type="button" class="btn btn--ghost" id="pStanPrompt" hidden>Pick who you stan</button>
+          <button type="button" class="pf-stan__change" id="pStanChange" hidden>Change</button>
+        </div>
+
+        <div class="pf-actions">
+          <button class="btn" type="button" id="pEdit">Edit settings</button>
+          <button class="pf-logout" type="button" id="pLogout">Sign out</button>
+        </div>
+      </aside>
+
+      <!-- ── Right side ── -->
+      <section class="pf-main">
+        <div class="pf-head">
+          <h2 class="pf-title" id="pTitle">My rankings</h2>
+          <p class="pf-sub" id="pRankTotal"></p>
+        </div>
+
+        <div class="pf-tabs" role="tablist" aria-label="Profile sections">
+          <button class="pf-tab is-active" role="tab" id="ptRankings" data-pane="paneRankings" aria-selected="true">Rankings</button>
+          <button class="pf-tab" role="tab" id="ptSettings" data-pane="paneSettings" aria-selected="false">Settings</button>
+        </div>
+
+        <!-- Rankings -->
+        <div class="pf-pane" id="paneRankings" role="tabpanel" aria-labelledby="ptRankings">
+          <div class="pf-ranks" id="pRankList"><div class="pf-empty"><p>Loading&hellip;</p></div></div>
+        </div>
+
+        <!-- Settings -->
+        <div class="pf-pane" id="paneSettings" role="tabpanel" aria-labelledby="ptSettings" hidden>
+          <div class="pf-settings">
+
+            <div class="pf-card pf-set pf-set--wide">
+              <h3>Profile picture</h3>
+              <div class="pf-pic">
+                <div class="pf-pic__preview" id="picPreview" aria-hidden="true">?</div>
+                <div class="pf-pic__opts" role="radiogroup" aria-label="Profile picture">
+                  <label class="pf-opt"><input type="radio" name="picMode" value="stan" id="picStanOpt"><span><b>Use who I stan</b><small id="picStanHint">Pick who you stan first</small></span></label>
+                  <label class="pf-opt"><input type="radio" name="picMode" value="upload" id="picUploadOpt"><span><b>Use my own picture</b><small>PNG, JPG or WebP. Shown as a circle.</small></span></label>
+                  <input type="file" id="picFile" accept="image/png,image/jpeg,image/webp" hidden>
+                  <button type="button" class="btn btn--ghost" id="picChoose" style="align-self:flex-start">Choose an image</button>
+                </div>
+              </div>
+              <p class="settings-msg" id="picMsg" role="alert"></p>
+              <button class="btn" type="button" id="picSave">Save picture</button>
+            </div>
+
+            <div class="pf-card pf-set">
+              <h3>Username</h3>
+              <div class="settings-field"><span>New username</span><input id="setUsername" type="text" autocomplete="username" minlength="3" maxlength="30" placeholder="3-30 letters, numbers or _"></div>
+              <p class="settings-msg" id="setUsernameMsg" role="alert"></p>
+              <p id="setUsernameRemaining"></p>
+              <button class="btn" type="button" id="setUsernameSave">Save username</button>
+            </div>
+
+            <div class="pf-card pf-set">
+              <h3>Who you stan most</h3>
+              <p id="setStanCurrent">Not set yet.</p>
+              <button class="btn" type="button" id="setStanOpen">Change</button>
+            </div>
+
+            <div class="pf-card pf-set">
+              <h3>Password</h3>
+              <div class="settings-field"><span>New password</span><span class="pw-wrap"><input id="setPass" type="password" autocomplete="new-password" placeholder="Over 5 characters, no obvious pattern"><button type="button" class="pw-toggle" data-for="setPass" aria-label="Show password" aria-pressed="false"><svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" hidden><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/></svg></button></span></div>
+              <div class="settings-field"><span>Confirm new password</span><span class="pw-wrap"><input id="setPass2" type="password" autocomplete="new-password"><button type="button" class="pw-toggle" data-for="setPass2" aria-label="Show password" aria-pressed="false"><svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" hidden><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/></svg></button></span></div>
+              <p class="settings-msg" id="setPassMsg" role="alert"></p>
+              <button class="btn" type="button" id="setPassSave">Update password</button>
+            </div>
+
+            <div class="pf-card pf-set">
+              <h3>Email address</h3>
+              <p>A confirmation will be sent to your new address.</p>
+              <div class="settings-field"><span>New email</span><input id="setEmail" type="email" autocomplete="email" placeholder="new@example.com"></div>
+              <p class="settings-msg" id="setEmailMsg" role="alert"></p>
+              <button class="btn" type="button" id="setEmailSave">Update email</button>
+            </div>
+
+            <div class="pf-card pf-set pf-set--wide pf-set--danger">
+              <h3>Danger zone</h3>
+              <p>Deleting your account removes your rankings and profile. This cannot be undone.</p>
+              <p class="settings-msg" id="setDeleteMsg" role="alert"></p>
+              <button class="btn" type="button" id="setDelete" style="border-color:#a83d4b;color:#ff9a9a;background:transparent">Delete my account</button>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ── "Who do you stan most?" pop-up ── -->
+  <div class="stan-backdrop" id="stanBackdrop"></div>
+  <div class="stan-sheet" id="stanSheet" role="dialog" aria-modal="true" aria-labelledby="stanTitle">
+    <div class="stan-body">
+      <h2 class="auth-sub" id="stanTitle" style="font-family:var(--f-display,inherit);text-transform:uppercase">Who do you stan most?</h2>
+      <p class="auth-hint" style="margin-bottom:14px">Shown on your profile. You can change it any time.</p>
+      <input type="text" class="stan-search" id="stanSearch" placeholder="Search a character&hellip;">
+      <div id="stanSearchResults" class="stan-results" hidden></div>
+      <div id="stanBrowse" class="stan-browse">
+        <div class="stan-track" id="stanTrack">
+          <div class="stan-page" id="stanPage1"></div>
+          <div class="stan-page" id="stanPage2"></div>
+        </div>
+        <button type="button" class="stan-arrow stan-arrow--next" id="stanNext" aria-label="Show more characters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button type="button" class="stan-arrow stan-arrow--prev" id="stanPrev" aria-label="Show the first characters" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      </div>
+      <div class="stan-picked" id="stanPicked" hidden></div>
+      <p class="settings-msg" id="stanMsg" role="alert" style="margin-top:12px"></p>
+    </div>
+    <div class="stan-foot">
+      <button type="button" class="stan-skip" id="stanSkip">Skip for now</button>
+      <div style="flex:1"></div>
+      <button type="button" class="btn" id="stanConfirm" disabled>Continue</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p class="ph">[Footer tagline]</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="character-stats.html">Characters</a>
+        <a href="vote-rankings.html">Rankings</a>
+        <a href="community-threads.html">Community</a>
+        <a href="chapter-reviews.html">Chapter Reviews</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0/dist/umd/supabase.js"></script>
+  <script src="css/supabase-client.js"></script>
+  <script src="css/auth-state.js"></script>
+  <script src="js/admin-dock-global.js" defer></script>
+  <script>
+  (function () {
+    'use strict';
+    var $ = function (id) { return document.getElementById(id); };
+    function esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
+    function fmt(dt) { return dt ? new Date(dt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '\u2014'; }
+    function initials(n) { return (n || '?').split(/[\s_]+/).map(function (w) { return w[0]; }).join('').toUpperCase().slice(0, 2); }
+    function setMsg(id, text, type) { var el = $(id); if (!el) return; el.textContent = text; el.className = 'settings-msg' + (text ? ' settings-msg--' + type : ''); }
+    function friendly(e) { var m = (e && e.message) || ''; return /Could not find the function|schema cache|Bucket not found/i.test(m) ? 'This is not switched on yet. Ask the site owner.' : m; }
+    function notice(text, err) { var n = $('pNotice'); $('pNoticeText').textContent = text; n.className = 'pf-notice' + (err ? ' pf-notice--err' : ''); n.hidden = false; }
+    $('pNoticeClose').addEventListener('click', function () { $('pNotice').hidden = true; });
+
+    var STAN_DIR = 'Characters/Heavily stans/';
+    var AVATARS = [
+      { slug: 'pacheon-jo', char: 'pacheon-jo', name: 'Pacheon Jo', img: STAN_DIR + 'Pacheon Jo chibi.png' },
+      { slug: 'shingen', char: 'shingen-yamazaki', name: 'Shingen', img: STAN_DIR + 'Shingen Chibi.png' },
+      { slug: 'kitae', char: 'kitae-kim', name: 'Kitae Kim', img: STAN_DIR + 'Kitae Kim Chibi.png' },
+      { slug: 'james-lee', char: 'james-lee', name: 'James Lee', img: STAN_DIR + 'James lee chibi.png' },
+      { slug: 'johan-seong', char: 'johan-seong', name: 'Johan Seong', img: STAN_DIR + 'Johan chibi.png' },
+      { slug: 'gap', char: 'gappryong-kim', name: 'Gap', img: STAN_DIR + 'Gap chibi.png' },
+      { slug: 'daniel-park-og', char: 'daniel-park-og', name: 'Daniel Park (OG)', img: STAN_DIR + 'Daniel park(og) chibi.png' },
+      { slug: 'daniel-park-pb', char: 'daniel-park-pb', name: 'Daniel Park (PB)', img: STAN_DIR + 'Daniel Park(Pb) Chibi.png' },
+      { slug: 'jake-kim', char: 'jake-kim', name: 'Jake Kim', img: STAN_DIR + 'Jake kim chibi.png' },
+      { slug: 'goo-kim', char: 'goo-kim', name: 'Goo Kim', img: STAN_DIR + 'Goo Kim Chibi.png' },
+      { slug: 'zack-lee', char: 'zack-lee', name: 'Zack Lee', img: STAN_DIR + 'Zack lee chibi.png' },
+      { slug: 'elijang', char: 'elijang', name: 'Eli Jang', img: STAN_DIR + 'Eli jang chibi.png' },
+      { slug: 'gun', char: 'gun-park', name: 'Gun', img: STAN_DIR + 'Gun chibi.png' }
+    ];
+    /* A round frame holding the chibi. If the image is missing the striped placeholder stays. */
+    function avFrame(a, cls) { return '<span class="avatar ' + cls + '" aria-hidden="true"><img src="' + encodeURI(a.img) + '" alt="" loading="lazy" onerror="this.remove()"></span>'; }
+    window.ASCEND_AVATARS = window.ASCEND_AVATARS || AVATARS;
+    function avatarBySlug(slug) { return AVATARS.filter(function (a) { return a.slug === slug; })[0]; }
+
+    /* ── password rules ── */
+    function isObviousPattern(p, username) {
+      var low = p.toLowerCase();
+      if (username && low === String(username).toLowerCase()) return true;
+      if (/^(.)\1+$/.test(p)) return true;
+      if (low.length >= 4) {
+        var up = true, down = true;
+        for (var i = 1; i < low.length; i++) { var a = low.charCodeAt(i - 1), b = low.charCodeAt(i); if (b - a !== 1) up = false; if (a - b !== 1) down = false; }
+        if (up || down) return true;
+      }
+      return ['123456', '654321', 'qwerty', 'ytrewq', 'asdfgh', 'zxcvbn', 'abcdef', 'fedcba', 'password', '111111', '000000'].indexOf(low) > -1;
+    }
+    function passwordError(p, username) {
+      if (p.length < 6) return 'Password must be over 5 characters.';
+      if (isObviousPattern(p, username)) return 'That password is too easy to guess. Try a different mix of characters.';
+      return '';
+    }
+    document.querySelectorAll('.pw-toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var input = $(btn.dataset.for), show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.setAttribute('aria-pressed', show);
+        btn.querySelector('.eye-open').hidden = show; btn.querySelector('.eye-closed').hidden = !show;
+      });
+    });
+
+    /* ── connection check ── */
+    var sb = window.sb;
+    if (!sb) { $('pUsername').textContent = 'Not connected'; notice('The page could not connect. Check your internet connection and refresh.', true); return; }
+
+    var user = null, meta = {}, row = {}, uname = '';
+    /* Stan, picture mode and picture link are stored on the account itself (works even without extra database columns)
+       and copied into the profiles table when it has the columns. The account copy wins. */
+    function pick(k) { return meta[k] != null && meta[k] !== '' ? meta[k] : row[k]; }
+    async function saveFields(obj) {
+      var u = await sb.auth.updateUser({ data: obj });
+      if (u.error) return { error: u.error };
+      Object.assign(meta, obj);
+      sb.from('profiles').update(obj).eq('id', user.id).then(function () {}, function () {});   /* best effort: ignored if the columns are missing */
+      return {};
+    }
+
+    /* ── picture: custom upload, or the character they stan, or the avatar chosen at sign-up ── */
+    function picMode() {
+      var m = pick('avatar_mode');
+      if (m === 'upload' && pick('avatar_url')) return 'upload';
+      if (m === 'stan' && avatarBySlug(pick('stan_slug'))) return 'stan';
+      if (!m && pick('avatar_url')) return 'upload';
+      return 'legacy';
+    }
+    function picSrc() {
+      var m = picMode();
+      if (m === 'upload') return pick('avatar_url');
+      if (m === 'stan') return encodeURI(avatarBySlug(pick('stan_slug')).img);
+      var a = avatarBySlug(pick('avatar_slug')) || avatarBySlug(pick('stan_slug'));
+      return a ? encodeURI(a.img) : '';
+    }
+    function paintAvatar() {
+      var src = picSrc(), img = $('pAvatar'), fb = $('pAvatarFallback');
+      function none() { img.hidden = true; fb.hidden = false; fb.textContent = initials(uname); }
+      img.onerror = none;
+      if (src) { img.src = src; img.hidden = false; fb.hidden = true; } else none();
+      paintPreview(pendingUrl || src);
+    }
+
+    /* ── who they stan (directly under their information) ── */
+    function paintStan() {
+      var a = avatarBySlug(pick('stan_slug'));
+      $('pStanWho').hidden = !a; $('pStanChange').hidden = !a; $('pStanPrompt').hidden = !!a;
+      if (a) { $('pStanImg').src = encodeURI(a.img); $('pStanName').textContent = a.name; $('pStanWho').href = 'character-profile.html?c=' + encodeURIComponent(a.char); }
+      $('setStanCurrent').textContent = a ? 'Heavily stans ' + a.name + '.' : 'Not set yet.';
+      $('picStanHint').textContent = a ? 'Shows ' + a.name : 'Pick who you stan first';
+      $('picStanOpt').disabled = !a;
+      paintAvatar();
+    }
+
+    /* ── tabs ── */
+    var tabs = document.querySelectorAll('.pf-tab');
+    function showPane(id) {
+      tabs.forEach(function (t) { var on = t.dataset.pane === id; t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on); });
+      document.querySelectorAll('.pf-pane').forEach(function (p) { p.hidden = p.id !== id; });
+      $('pTitle').textContent = id === 'paneSettings' ? 'Settings' : 'My rankings';
+      $('pRankTotal').hidden = id === 'paneSettings';
+    }
+    tabs.forEach(function (t) { t.addEventListener('click', function () { showPane(t.dataset.pane); }); });
+    $('pEdit').addEventListener('click', function () { showPane('paneSettings'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+    /* ── rankings (the only data shown here; filled from the Rankings page) ── */
+    function listTitle(key) { return String(key).split('::').map(function (s) { return s.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }); }).join(' \u00b7 '); }
+    /* Turns a stored list_key (e.g. "feats::gen1" or "arc::God Dog::gen0") into a link that
+       opens straight to that ranking in the "My Lists" dialog on the Rankings page. */
+    function rankingHref(key, edit) {
+      var p = String(key).split('::'), q;
+      if (p[0] === 'arc') q = 'myrank=arc&arc=' + encodeURIComponent(p[1]) + '&scope=' + encodeURIComponent(p[2] || 'overall');
+      else q = 'myrank=' + encodeURIComponent(p[0]) + '&scope=' + encodeURIComponent(p[1] || 'overall');
+      return 'vote-rankings.html?' + q + (edit ? '&edit=1' : '');
+    }
+    async function loadRankings() {
+      var box = $('pRankList');
+      var r = await sb.from('user_rankings').select('list_key,entries,updated_at').eq('user_id', user.id).order('updated_at', { ascending: false });
+      if (r.error) {
+        box.innerHTML = '<div class="pf-empty" style="grid-column:1/-1" aria-live="polite"><strong>Couldn\u2019t load your rankings</strong><p>' + esc(friendly(r.error)) + '</p></div>';
+        $('pRankCount').textContent = '\u2014'; $('pRankTotal').textContent = '';
+        return;
+      }
+      var rows = r.data || [];
+      $('pRankCount').textContent = rows.length;
+      $('pRankTotal').textContent = rows.length ? rows.length + (rows.length === 1 ? ' ranking' : ' rankings') : '';
+      if (!rows.length) {
+        box.innerHTML = '<div class="pf-empty" style="grid-column:1/-1" aria-live="polite"><strong>No rankings yet</strong><p>Rankings you make will appear here.</p><p><a href="vote-rankings.html">Go to Rankings</a></p></div>';
+        return;
+      }
+      box.innerHTML = rows.map(function (g) {
+        var e = Array.isArray(g.entries) ? g.entries : [];
+        return '<article class="pf-rank"><header><h3>' + esc(listTitle(g.list_key)) + '</h3><span>' + esc(fmt(g.updated_at)) + '</span></header><ol>' +
+          e.slice(0, 10).map(function (x, i) {
+            return '<li><b>' + (i + 1) + '</b>' + (x.img ? '<img src="' + esc(encodeURI(x.img)) + '" alt="" loading="lazy" onerror="this.outerHTML=\'<i></i>\'">' : '<i></i>') + '<span>' + esc(x.n || '\u2014') + '</span></li>';
+          }).join('') + '</ol>' + (e.length > 10 ? '<p class="pf-rank__more">+ ' + (e.length - 10) + ' more</p>' : '') +
+          '<a href="' + esc(rankingHref(g.list_key)) + '">Open full ranking &rarr;</a></article>';
+      }).join('');
+    }
+
+    /* ── profile picture settings ── */
+    var pendingBlob = null, pendingUrl = null;
+    function paintPreview(src) {
+      var p = $('picPreview');
+      if (src) { p.innerHTML = '<img alt="" src="' + esc(src) + '">'; p.firstChild.onerror = function () { p.textContent = initials(uname); }; }
+      else p.textContent = initials(uname);
+    }
+    function resizeImage(file, max) {
+      return new Promise(function (res, rej) {
+        var url = URL.createObjectURL(file), img = new Image();
+        img.onload = function () {
+          var k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+          c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+          c.toBlob(function (b) { b ? res(b) : rej(new Error('Could not read that image.')); }, 'image/jpeg', 0.88);
+        };
+        img.onerror = function () { rej(new Error('That file is not an image we can read.')); };
+        img.src = url;
+      });
+    }
+    function initPicture() {
+      var mode = picMode();
+      $(mode === 'upload' ? 'picUploadOpt' : 'picStanOpt').checked = mode === 'upload' || (mode === 'stan');
+      if (mode === 'legacy') { $('picStanOpt').checked = false; $('picUploadOpt').checked = false; }
+      $('picChoose').addEventListener('click', function () { $('picFile').click(); });
+      $('picFile').addEventListener('change', async function () {
+        var f = this.files[0]; if (!f) return;
+        setMsg('picMsg', '', '');
+        if (f.size > 8 * 1024 * 1024) return setMsg('picMsg', 'Choose an image under 8 MB.', 'err');
+        try {
+          pendingBlob = await resizeImage(f, 512);
+          if (pendingUrl) URL.revokeObjectURL(pendingUrl);
+          pendingUrl = URL.createObjectURL(pendingBlob);
+          $('picUploadOpt').checked = true; paintPreview(pendingUrl);
+        } catch (e) { setMsg('picMsg', e.message, 'err'); }
+      });
+      document.querySelectorAll('input[name="picMode"]').forEach(function (r) {
+        r.addEventListener('change', function () {
+          if (r.value === 'stan' && r.checked) { var a = avatarBySlug(pick('stan_slug')); paintPreview(a ? encodeURI(a.img) : ''); }
+          if (r.value === 'upload' && r.checked) paintPreview(pendingUrl || pick('avatar_url') || '');
+        });
+      });
+      $('picSave').addEventListener('click', async function () {
+        setMsg('picMsg', '', '');
+        var sel = document.querySelector('input[name="picMode"]:checked');
+        if (!sel) return setMsg('picMsg', 'Choose one of the two options first.', 'err');
+        this.disabled = true;
+        try {
+          if (sel.value === 'stan') {
+            var res = await saveFields({ avatar_mode: 'stan' });
+            if (res.error) throw res.error;
+          } else {
+            var url = pick('avatar_url');
+            if (pendingBlob) {
+              var path = user.id + '/avatar.jpg';
+              var up = await sb.storage.from('user-avatars').upload(path, pendingBlob, { upsert: true, contentType: 'image/jpeg' });
+              if (up.error) throw up.error;
+              url = sb.storage.from('user-avatars').getPublicUrl(path).data.publicUrl + '?v=' + Date.now();
+            }
+            if (!url) throw new Error('Choose an image first.');
+            var res2 = await saveFields({ avatar_mode: 'upload', avatar_url: url });
+            if (res2.error) throw res2.error;
+            pendingBlob = null; if (pendingUrl) { URL.revokeObjectURL(pendingUrl); pendingUrl = null; }
+          }
+          paintAvatar(); setMsg('picMsg', 'Picture updated!', 'ok');
+        } catch (e) { setMsg('picMsg', friendly(e), 'err'); }
+        this.disabled = false;
+      });
+    }
+
+    /* ── other settings ── */
+    function initSettings() {
+      $('setUsername').value = uname;
+      function paintRemaining() {
+        var period = new Date().toISOString().slice(0, 7), used = row.username_change_period === period ? (row.username_change_count || 0) : 0, el = $('setUsernameRemaining');
+        if (row.username_locked || (row.username_cooldown_until && new Date(row.username_cooldown_until) > new Date())) el.textContent = 'You cannot change your username right now.';
+        else el.textContent = Math.max(0, 2 - used) + ' of 2 username changes left this month.';
+      }
+      paintRemaining();
+      $('setUsernameSave').addEventListener('click', async function () {
+        var val = $('setUsername').value.trim(); setMsg('setUsernameMsg', '', '');
+        if (!/^[A-Za-z0-9_]{3,30}$/.test(val)) return setMsg('setUsernameMsg', 'Username must be 3-30 characters: letters, numbers or underscore.', 'err');
+        this.disabled = true;
+        var r = await sb.rpc('lcs_set_username', { p_new: val });
+        this.disabled = false;
+        if (r.error) {
+          var m = /blocked/.test(r.error.message) ? 'Pick something else.' : /locked|cooldown/.test(r.error.message) ? 'You cannot change your username right now.'
+                : /limit/.test(r.error.message) ? 'You have used both username changes this month.' : /taken/.test(r.error.message) ? 'That username is already taken.' : friendly(r.error);
+          return setMsg('setUsernameMsg', m, 'err');
+        }
+        setMsg('setUsernameMsg', 'Username updated!', 'ok');
+        $('pUsername').textContent = val; uname = val; row.username = val;
+        var period = new Date().toISOString().slice(0, 7);
+        row.username_change_count = (row.username_change_period === period ? (row.username_change_count || 0) : 0) + 1; row.username_change_period = period;
+        paintRemaining(); paintAvatar();
+      });
+
+      $('setStanOpen').addEventListener('click', openStan);
+
+      $('setPassSave').addEventListener('click', async function () {
+        setMsg('setPassMsg', '', '');
+        var p = $('setPass').value, p2 = $('setPass2').value, perr = passwordError(p, uname);
+        if (perr) return setMsg('setPassMsg', perr, 'err');
+        if (p !== p2) return setMsg('setPassMsg', 'Passwords do not match.', 'err');
+        this.disabled = true; var r = await sb.auth.updateUser({ password: p }); this.disabled = false;
+        if (r.error) return setMsg('setPassMsg', r.error.message, 'err');
+        setMsg('setPassMsg', 'Password updated!', 'ok'); $('setPass').value = ''; $('setPass2').value = '';
+      });
+
+      $('setEmail').value = user.email;
+      $('setEmailSave').addEventListener('click', async function () {
+        setMsg('setEmailMsg', '', '');
+        var em = $('setEmail').value.trim();
+        if (!/^\S+@\S+\.\S+$/.test(em)) return setMsg('setEmailMsg', 'Enter a valid email.', 'err');
+        this.disabled = true; var r = await sb.auth.updateUser({ email: em }); this.disabled = false;
+        if (r.error) return setMsg('setEmailMsg', r.error.message, 'err');
+        setMsg('setEmailMsg', 'Confirmation sent to ' + em + '.', 'ok');
+      });
+
+      $('setDelete').addEventListener('click', async function () {
+        if (!confirm('Delete your account permanently? Your rankings and profile will be removed.')) return;
+        if (!confirm('Are you absolutely sure? This cannot be undone.')) return;
+        this.disabled = true;
+        var r = await sb.rpc('lcs_delete_own_account');
+        if (r.error) { setMsg('setDeleteMsg', friendly(r.error), 'err'); this.disabled = false; return; }
+        await sb.auth.signOut(); location.replace('index.html');
+      });
+    }
+
+    /* ── "who do you stan most?" pop-up ── */
+    var stanPage = 0, stanPicked = null, backdrop = $('stanBackdrop'), sheet = $('stanSheet');
+    function openStan() {
+      stanPage = 0; stanPicked = avatarBySlug(pick('stan_slug')) ? pick('stan_slug') : null;
+      setMsg('stanMsg', '', '');
+      backdrop.classList.add('is-open'); sheet.classList.add('is-open');
+      $('stanSearch').value = ''; $('stanSearchResults').hidden = true; $('stanBrowse').hidden = false;
+      renderStanBrowse(); renderStanPicked(); $('stanSearch').focus();
+    }
+    function closeStan() { backdrop.classList.remove('is-open'); sheet.classList.remove('is-open'); }
+    backdrop.addEventListener('click', closeStan);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sheet.classList.contains('is-open')) closeStan(); });
+    $('stanSkip').addEventListener('click', function () { sessionStorage.setItem('stanSkipped', '1'); closeStan(); });
+    $('pStanPrompt').addEventListener('click', openStan);
+    $('pStanChange').addEventListener('click', openStan);
+
+    function renderStanBrowse() {
+      function cell(a) {
+        return '<button type="button" class="avatar-option" role="radio" aria-checked="' + (a.slug === stanPicked) + '" aria-label="' + esc(a.name) + '" data-slug="' + a.slug + '">' +
+          avFrame(a, 'avatar-sm') + '<span class="avatar-option__name">' + esc(a.name) + '</span></button>';
+      }
+      $('stanPage1').innerHTML = AVATARS.slice(0, 6).map(cell).join(''); $('stanPage2').innerHTML = AVATARS.slice(6).map(cell).join('');
+      $('stanTrack').style.transform = 'translateX(' + (stanPage === 0 ? '0%' : '-50%') + ')';
+      $('stanNext').hidden = stanPage !== 0; $('stanPrev').hidden = stanPage !== 1;
+    }
+    $('stanNext').addEventListener('click', function () { stanPage = 1; renderStanBrowse(); });
+    $('stanPrev').addEventListener('click', function () { stanPage = 0; renderStanBrowse(); });
+    $('stanBrowse').addEventListener('click', function (e) {
+      var b = e.target.closest('.avatar-option'); if (!b) return;
+      stanPicked = b.dataset.slug; renderStanBrowse(); renderStanPicked();
+    });
+    $('stanSearch').addEventListener('input', function () {
+      var q = this.value.trim().toLowerCase(), rb = $('stanSearchResults'), bb = $('stanBrowse');
+      if (!q) { rb.hidden = true; bb.hidden = false; return; }
+      bb.hidden = true; rb.hidden = false;
+      var m = AVATARS.filter(function (a) { return a.name.toLowerCase().indexOf(q) > -1; }).slice(0, 6);
+      rb.innerHTML = m.length ? m.map(function (a) { return '<button type="button" class="stan-result" data-slug="' + a.slug + '">' + avFrame(a, 'stan-avatar-sm') + '<span>' + esc(a.name) + '</span></button>'; }).join('')
+        : '<p style="font-size:.85rem;color:var(--muted)">No character matches "' + esc(this.value.trim()) + '".</p>';
+    });
+    $('stanSearchResults').addEventListener('click', function (e) {
+      var b = e.target.closest('.stan-result'); if (!b) return;
+      stanPicked = b.dataset.slug; renderStanPicked(); renderStanBrowse();
+    });
+    function renderStanPicked() {
+      var box = $('stanPicked'), a = avatarBySlug(stanPicked);
+      if (a) { box.hidden = false; box.innerHTML = avFrame(a, 'stan-avatar-sm') + '<span>Heavily stans <strong>' + esc(a.name) + '</strong></span>'; $('stanConfirm').disabled = false; }
+      else { box.hidden = true; $('stanConfirm').disabled = true; }
+    }
+    $('stanConfirm').addEventListener('click', async function () {
+      if (!stanPicked) return;
+      this.disabled = true; setMsg('stanMsg', '', '');
+      var r = await saveFields({ stan_slug: stanPicked });
+      if (r.error) { this.disabled = false; return setMsg('stanMsg', 'Could not save that. ' + friendly(r.error), 'err'); }
+      paintStan(); closeStan();
+    });
+
+    /* ── load everything ── */
+    $('pLogout').addEventListener('click', async function () { await sb.auth.signOut(); location.replace('auth.html#login'); });
+    sb.auth.onAuthStateChange(function (ev) { if (ev === 'SIGNED_OUT') location.replace('auth.html#login'); });
+
+    (window.authReady || Promise.resolve()).then(async function () {
+      var g = await sb.auth.getUser(); user = g.data && g.data.user;
+      if (!user) { location.replace('auth.html?next=profile.html#login'); return; }
+      meta = user.user_metadata || {};
+
+      /* ask for every column; if some do not exist yet, ask for fewer instead of failing */
+      var tries = ['username,avatar_slug,stan_slug,avatar_url,avatar_mode,username_change_count,username_change_period,username_locked,username_cooldown_until',
+                   'username,avatar_slug,stan_slug,username_change_count,username_change_period,username_locked,username_cooldown_until', 'username'];
+      for (var i = 0; i < tries.length; i++) {
+        var pr = await sb.from('profiles').select(tries[i]).eq('id', user.id).maybeSingle();
+        if (!pr.error) { row = pr.data || {}; break; }
+      }
+      uname = row.username || meta.username || (user.email || 'user').split('@')[0];
+
+      $('pUsername').textContent = uname; $('pJoined').textContent = fmt(user.created_at); $('pEmail').textContent = user.email;
+      document.title = uname + ' | Profile';
+      paintStan(); initPicture(); initSettings();
+
+      sb.rpc('lcs_is_admin').then(function (ar) { if (ar && ar.data) { $('pRole').textContent = 'Site admin'; $('pBadge').hidden = false; } });
+      sb.rpc('lcs_rename_notice').then(function (rn) { if (rn && rn.data) notice(rn.data); });
+      await loadRankings();
+
+      /* the pop-up only appears for someone who has not picked who they stan (they skipped it earlier) */
+      if (!avatarBySlug(pick('stan_slug')) && !sessionStorage.getItem('stanSkipped')) openStan();
+    }).catch(function (e) { $('pUsername').textContent = 'Something went wrong'; notice('This page hit a problem loading: ' + (e && e.message ? e.message : 'unknown error') + '. Refresh to try again.', true); });
+  })();
+  </script>
+</body>
+</html>

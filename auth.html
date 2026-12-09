@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in / Sign up</title>
+  <link rel="stylesheet" href="css/ascend-base.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html" aria-label="Home"><i class="brand__mark" aria-hidden="true"></i><span class="brand__name"></span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="character-stats.html">Characters</a>
+        <a href="vote-rankings.html">Rankings</a>
+        <a href="community-threads.html">Community</a>
+        <a href="chapter-reviews.html">Chapter Reviews</a>
+        <a href="Articles.html">Articles</a>
+        <a href="profile.html" id="navProfile" hidden>Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap page auth-page">
+    <section class="auth-card" aria-labelledby="authTitle">
+      <h1 class="auth-title" id="authTitle">Your account</h1>
+      <p class="msg" id="configMsg" role="alert"></p>
+      <div class="auth-tabs" role="tablist" aria-label="Account">
+        <button type="button" class="auth-tab is-active" role="tab" id="tabSignup" aria-selected="true" data-mode="signup">Sign up</button>
+        <button type="button" class="auth-tab" role="tab" id="tabLogin" aria-selected="false" data-mode="login">Log in</button>
+      </div>
+
+      <!-- ================= SIGN UP ================= -->
+      <form class="auth-form" id="signupForm" novalidate>
+
+        <!-- Step 1: email + password -->
+        <div class="auth-step" id="suStep1">
+          <label class="field"><span>Email</span><input id="suEmail" type="email" autocomplete="email" required></label>
+          <label class="field pw-field">
+            <span>Password</span>
+            <span class="pw-wrap">
+              <input id="suPass" type="password" autocomplete="new-password" required placeholder="Over 5 characters, no obvious pattern">
+              <button type="button" class="pw-toggle" data-for="suPass" aria-label="Show password" aria-pressed="false">
+                <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" hidden><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </span>
+            <span class="auth-hint">Over 5 characters. Any mix of upper/lower case is fine — just not a run or repeat like 123456 or aaaaaa.</span>
+          </label>
+          <label class="field pw-field">
+            <span>Confirm password</span>
+            <span class="pw-wrap">
+              <input id="suPass2" type="password" autocomplete="new-password" required>
+              <button type="button" class="pw-toggle" data-for="suPass2" aria-label="Show password" aria-pressed="false">
+                <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" hidden><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </span>
+          </label>
+          <div class="auth-row" style="justify-content:center;color:var(--muted,#9A917F);font-size:.8rem">or</div>
+          <button type="button" class="btn btn--ghost google-btn" id="suGoogle">
+            <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.9 32.9 29.4 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l5.7-5.7C34.6 6.1 29.6 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 16 19 13 24 13c3.1 0 5.8 1.1 8 3l5.7-5.7C34.6 6.1 29.6 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.5 0 10.4-1.9 14.1-5.1l-6.5-5.5C29.6 35 26.9 36 24 36c-5.3 0-9.8-3.1-11.3-7.9l-6.6 5.1C9.6 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-1 2.9-3 5.3-5.7 6.9l6.5 5.5C39.9 37.4 44 31.4 44 24c0-1.3-.1-2.7-.4-3.5z"/></svg>
+            Sign up with Google
+          </button>
+          <p class="msg" id="su1Msg" role="alert"></p>
+          <button class="btn auth-submit" type="button" id="suNext1">Continue</button>
+        </div>
+
+        <!-- Step 2: username -->
+        <div class="auth-step" id="suStep2" hidden>
+          <h2 class="auth-sub">Pick a username</h2>
+          <p class="auth-hint">Shown on the leaderboard and your profile. Up to 30 characters.</p>
+          <label class="field"><span>Username</span><input id="suUser" autocomplete="username" required minlength="3" maxlength="30" placeholder="3-30 letters, numbers or _"></label>
+          <p class="msg" id="su2Msg" role="alert"></p>
+          <div class="auth-row">
+            <button class="btn auth-submit" type="button" id="suNext2">Continue</button>
+            <button class="auth-link" type="button" id="suBack2">Back</button>
+          </div>
+        </div>
+
+        <!-- Step 3: avatar -->
+        <div class="auth-step" id="suStep3" hidden>
+          <h2 class="auth-sub">Choose an avatar</h2>
+          <p class="auth-hint">Pick one of 15 characters. You can change it any time from your profile.</p>
+          <div class="avatar-grid" id="suAvatarGrid" role="radiogroup" aria-label="Avatar"></div>
+          <p class="msg" id="su3Msg" role="alert"></p>
+          <div class="auth-row">
+            <button class="btn auth-submit" type="submit" id="suCreate">Create account</button>
+            <button class="auth-link" type="button" id="suBack3">Back</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- ================= LOG IN ================= -->
+      <form class="auth-form" id="loginForm" novalidate hidden>
+        <div class="auth-tabs auth-tabs--sub" role="tablist" aria-label="Log in with">
+          <button type="button" class="auth-tab is-active" role="tab" id="liMethodEmail" aria-selected="true" data-method="email">Email</button>
+          <button type="button" class="auth-tab" role="tab" id="liMethodUsername" aria-selected="false" data-method="username">Username</button>
+          <button type="button" class="auth-tab" role="tab" id="liMethodGoogle" aria-selected="false" data-method="google">Google</button>
+        </div>
+
+        <div class="auth-step" id="liEmailStep">
+          <label class="field"><span>Email</span><input id="liEmail" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="auth-step" id="liUsernameStep" hidden>
+          <label class="field"><span>Username</span><input id="liUsername" type="text" autocomplete="username" required></label>
+        </div>
+
+        <div class="auth-step" id="liPassStep">
+          <label class="field pw-field">
+            <span>Password</span>
+            <span class="pw-wrap">
+              <input id="liPass" type="password" autocomplete="current-password" required>
+              <button type="button" class="pw-toggle" data-for="liPass" aria-label="Show password" aria-pressed="false">
+                <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" hidden><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </span>
+          </label>
+          <p class="msg" id="loginMsg" role="alert"></p>
+          <button class="btn auth-submit" type="submit">Log in</button>
+          <button class="auth-link" type="button" id="forgotBtn">Forgot password?</button>
+        </div>
+
+        <div class="auth-step" id="liGoogleStep" hidden>
+          <p class="auth-hint">Continue with the Google account you used to sign up. You can add a password later from account settings.</p>
+          <button type="button" class="btn btn--ghost google-btn" id="liGoogle">
+            <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.9 32.9 29.4 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l5.7-5.7C34.6 6.1 29.6 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 16 19 13 24 13c3.1 0 5.8 1.1 8 3l5.7-5.7C34.6 6.1 29.6 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.5 0 10.4-1.9 14.1-5.1l-6.5-5.5C29.6 35 26.9 36 24 36c-5.3 0-9.8-3.1-11.3-7.9l-6.6 5.1C9.6 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-1 2.9-3 5.3-5.7 6.9l6.5 5.5C39.9 37.4 44 31.4 44 24c0-1.3-.1-2.7-.4-3.5z"/></svg>
+            Continue with Google
+          </button>
+        </div>
+      </form>
+
+      <form class="auth-form" id="newPassForm" novalidate hidden>
+        <h2 class="auth-sub">Choose a new password</h2>
+        <label class="field pw-field">
+          <span>New password</span>
+          <span class="pw-wrap">
+            <input id="npPass" type="password" autocomplete="new-password" required>
+            <button type="button" class="pw-toggle" data-for="npPass" aria-label="Show password" aria-pressed="false">
+              <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" hidden><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </span>
+        </label>
+        <p class="msg" id="newPassMsg" role="alert"></p>
+        <button class="btn auth-submit" type="submit">Save password</button>
+      </form>
+    </section>
+
+    <dialog class="auth-dialog" id="resetDialog" aria-labelledby="resetTitle">
+      <form id="resetForm" novalidate>
+        <h2 class="auth-sub" id="resetTitle">Reset password</h2>
+        <p class="auth-hint">Enter your email and we will send you a reset link.</p>
+        <label class="field"><span>Email</span><input id="rsEmail" type="email" autocomplete="email" required></label>
+        <p class="msg" id="resetMsg" role="alert"></p>
+        <div class="auth-row"><button class="btn" type="submit">Send link</button><button class="auth-link" type="button" id="resetClose">Cancel</button></div>
+      </form>
+    </dialog>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0/dist/umd/supabase.js"></script>
+  <script src="css/supabase-client.js"></script>
+  <script src="css/auth-state.js"></script>
+  <script src="js/admin-dock-global.js" defer></script>
+  <script>
+  /* Show Profile link once signed in */
+  (window.authReady || Promise.resolve()).then(function () {
+    return window.sb && window.sb.auth.getSession();
+  }).then(function (r) {
+    if (r && r.data && r.data.session) {
+      var l = document.getElementById('navProfile'); if (l) l.hidden = false;
+    }
+  });
+  </script>
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    function msg(id, t, type) { var e = $(id); e.textContent = t || ''; e.className = 'msg' + (t ? ' msg--' + (type || 'error') : ''); }
+    var next = (function () { var n = new URLSearchParams(location.search).get('next'); return /^[\w\-.]+\.html$/.test(n || '') ? n : 'index.html'; })();
+    var recovering = /type=recovery/.test(location.hash);
+
+    if (!window.sb) { msg('configMsg', window.sbError || 'supabase-client.js was not found. Check that it is in the css folder and that the file name is spelled exactly right (a 404 error in the Console confirms this).'); }
+
+    /* ---------- password show/hide ---------- */
+    document.querySelectorAll('.pw-toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var input = $(btn.dataset.for);
+        var show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.setAttribute('aria-pressed', show);
+        btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        btn.querySelector('.eye-open').hidden = show;
+        btn.querySelector('.eye-closed').hidden = !show;
+      });
+    });
+
+    /* ---------- password pattern check: >5 chars, not an obvious pattern ---------- */
+    function isObviousPattern(p, username) {
+      var low = p.toLowerCase();
+      if (username && low === String(username).toLowerCase()) return true;
+      if (/^(.)\1+$/.test(p)) return true; // all one character, e.g. aaaaaa
+      if (low.length >= 4) {
+        var seqUp = true, seqDown = true;
+        for (var i = 1; i < low.length; i++) {
+          var a = low.charCodeAt(i - 1), b = low.charCodeAt(i);
+          if (b - a !== 1) seqUp = false;
+          if (a - b !== 1) seqDown = false;
+        }
+        if (seqUp || seqDown) return true;
+      }
+      var known = ['123456', '654321', 'qwerty', 'ytrewq', 'asdfgh', 'zxcvbn', 'abcdef', 'fedcba', 'password', '111111', '000000'];
+      if (known.indexOf(low) > -1) return true;
+      return false;
+    }
+    function passwordError(p, username) {
+      if (p.length < 6) return 'Password must be over 5 characters.';
+      if (isObviousPattern(p, username)) return "That password's too easy to guess — try a different mix of characters.";
+      return '';
+    }
+
+    /* ---------- sign up: step wizard ---------- */
+    var suStep = 1;
+    function showSuStep(n) {
+      suStep = n;
+      [1, 2, 3].forEach(function (i) { $('suStep' + i).hidden = i !== n; });
+    }
+    $('suNext1').addEventListener('click', function () {
+      msg('su1Msg', '');
+      var em = $('suEmail').value.trim(), p = $('suPass').value, p2 = $('suPass2').value;
+      if (!/^\S+@\S+\.\S+$/.test(em)) return msg('su1Msg', 'Enter a valid email address.');
+      var perr = passwordError(p, '');
+      if (perr) return msg('su1Msg', perr);
+      if (p !== p2) return msg('su1Msg', 'Passwords do not match.');
+      showSuStep(2);
+    });
+    $('suBack2').addEventListener('click', function () { showSuStep(1); });
+
+    $('suNext2').addEventListener('click', async function () {
+      msg('su2Msg', ''); if (!window.sb) return;
+      var u = $('suUser').value.trim();
+      if (!/^[A-Za-z0-9_]{3,30}$/.test(u)) return msg('su2Msg', 'Username must be 3-30 characters: letters, numbers or underscore.');
+      this.disabled = true;
+      try {
+        var blocked = await sb.rpc('lcs_username_blocked', { p_name: u });
+        if (!blocked.error && blocked.data) return msg('su2Msg', 'Pick something else dawg 😒');
+        var av = await sb.rpc('username_available', { name: u });
+        if (av.error) throw av.error;
+        if (!av.data) return msg('su2Msg', 'That username is taken.');
+        buildAvatarGrid();
+        showSuStep(3);
+      } catch (err) { msg('su2Msg', 'Something went wrong: ' + (err.message || err)); }
+      finally { this.disabled = false; }
+    });
+    $('suBack3').addEventListener('click', function () { showSuStep(2); });
+
+    /* live blocked/taken check while typing, debounced */
+    var suUserTimer;
+    $('suUser').addEventListener('input', function () {
+      clearTimeout(suUserTimer); msg('su2Msg', '');
+      var u = this.value.trim(); if (u.length < 3) return;
+      suUserTimer = setTimeout(async function () {
+        if (!window.sb) return;
+        var blocked = await sb.rpc('lcs_username_blocked', { p_name: u });
+        if (!blocked.error && blocked.data) return msg('su2Msg', 'Pick something else dawg 😒');
+        var av = await sb.rpc('username_available', { name: u });
+        if (!av.error && av.data === false) msg('su2Msg', 'That username is taken.');
+      }, 350);
+    });
+
+    /* ---------- avatar step: the twelve chibi characters ---------- */
+    /* The twelve characters people can pick as an avatar or as who they stan. Images sit in Characters/Heavily stans/.
+       Keep this list the same in auth.html and profile.html. "char" is the character's slug on the character pages. */
+    var STAN_DIR = 'Characters/Heavily stans/';
+    var AVATARS = [
+      { slug: 'pacheon-jo', char: 'pacheon-jo', name: 'Pacheon Jo', img: STAN_DIR + 'Pacheon Jo chibi.png' },
+      { slug: 'shingen', char: 'shingen-yamazaki', name: 'Shingen', img: STAN_DIR + 'Shingen Chibi.png' },
+      { slug: 'kitae', char: 'kitae-kim', name: 'Kitae Kim', img: STAN_DIR + 'Kitae Kim Chibi.png' },
+      { slug: 'james-lee', char: 'james-lee', name: 'James Lee', img: STAN_DIR + 'James lee chibi.png' },
+      { slug: 'johan-seong', char: 'johan-seong', name: 'Johan Seong', img: STAN_DIR + 'Johan chibi.png' },
+      { slug: 'gap', char: 'gappryong-kim', name: 'Gap', img: STAN_DIR + 'Gap chibi .png' },
+      { slug: 'daniel-park-og', char: 'daniel-park-og', name: 'Daniel Park (OG)', img: STAN_DIR + 'Daniel park(og) chibi.png' },
+      { slug: 'daniel-park-pb', char: 'daniel-park-pb', name: 'Daniel Park (PB)', img: STAN_DIR + 'Daneil Park(Pb) Chibi.png' },
+      { slug: 'jake-kim', char: 'jake-kim', name: 'Jake Kim', img: STAN_DIR + 'Jake kim chibi.png' },
+      { slug: 'goo-kim', char: 'goo-kim', name: 'Goo Kim', img: STAN_DIR + 'Goo Kim Chibi.png' },
+      { slug: 'zack-lee', char: 'zack-lee', name: 'Zack Lee', img: STAN_DIR + 'Zack lee chibi.png' },
+      { slug: 'elijang', char: 'elijang', name: 'Eli Jang', img: STAN_DIR + 'Eli jang chibi.png' }
+    ];
+    /* A round frame holding the chibi. If the image is missing the striped placeholder stays. */
+    function avFrame(a, cls) { return '<span class="avatar ' + cls + '" aria-hidden="true"><img src="' + encodeURI(a.img) + '" alt="" loading="lazy" onerror="this.remove()"></span>'; }
+    window.ASCEND_AVATARS = AVATARS; /* shared with profile.html's stan pop-up */
+    var selectedAvatar = null;
+    function buildAvatarGrid() {
+      var grid = $('suAvatarGrid'); if (grid.childElementCount) return;
+      grid.innerHTML = AVATARS.map(function (a, i) {
+        return '<button type="button" class="avatar-option" role="radio" aria-checked="false" aria-label="' + a.name + '" data-i="' + i + '">' +
+          avFrame(a, 'avatar-sm') +
+          '<span class="avatar-option__name">' + a.name + '</span></button>';
+      }).join('');
+      grid.addEventListener('click', function (e) {
+        var btn = e.target.closest('.avatar-option'); if (!btn) return;
+        grid.querySelectorAll('.avatar-option').forEach(function (b) { b.setAttribute('aria-checked', 'false'); });
+        btn.setAttribute('aria-checked', 'true');
+        selectedAvatar = AVATARS[+btn.dataset.i].slug;
+      });
+    }
+
+    function busy(form, on) { form.querySelectorAll('button[type=submit]').forEach(function (b) { b.disabled = on; }); }
+
+    $('signupForm').addEventListener('submit', async function (e) {
+      e.preventDefault(); if (!window.sb) return;
+      msg('su3Msg', '');
+      if (!selectedAvatar) return msg('su3Msg', 'Pick an avatar to continue.');
+      var u = $('suUser').value.trim(), em = $('suEmail').value.trim(), p = $('suPass').value;
+      busy(this, true);
+      try {
+        var r = await sb.auth.signUp({
+          email: em, password: p,
+          options: {
+            data: { username: u, avatar_slug: selectedAvatar },
+            emailRedirectTo: location.origin + location.pathname.replace(/[^/]*$/, '') + 'auth.html#login'
+          }
+        });
+        if (r.error) {
+          if (/registered|exists/i.test(r.error.message)) return msg('su3Msg', 'An account with this email already exists. Try logging in.');
+          return msg('su3Msg', r.error.message);
+        }
+        if (r.data.user && r.data.user.identities && r.data.user.identities.length === 0) return msg('su3Msg', 'An account with this email already exists. Try logging in.');
+        if (r.data.session) {
+          await sb.from('profiles').update({ avatar_slug: selectedAvatar }).eq('id', r.data.user.id);
+          location.href = next; return;
+        }
+        await sb.from('profiles').update({ avatar_slug: selectedAvatar }).eq('id', r.data.user.id).then(function () {}, function () {});
+        msg('su3Msg', 'Account created. Check your email and click the confirmation link, then log in.', 'ok');
+        this.reset(); showSuStep(1); selectedAvatar = null;
+      } catch (err) { msg('su3Msg', 'Something went wrong: ' + (err.message || err)); }
+      finally { busy(this, false); }
+    });
+
+    /* ---------- mode tabs: Sign up / Log in ---------- */
+    function mode(m) {
+      ['signup', 'login'].forEach(function (k) {
+        var on = k === m; var t = $(k === 'signup' ? 'tabSignup' : 'tabLogin');
+        t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on);
+        $(k + 'Form').hidden = !on;
+      });
+      $('newPassForm').hidden = true;
+    }
+    document.querySelectorAll('#tabSignup, #tabLogin').forEach(function (t) { t.onclick = function () { mode(t.dataset.mode); }; });
+    if (location.hash === '#login') mode('login');
+
+    /* ---------- log in: Email / Username / Google ---------- */
+    var liMethod = 'email';
+    function showLiMethod(m) {
+      liMethod = m;
+      ['Email', 'Username', 'Google'].forEach(function (k) {
+        var on = k.toLowerCase() === m; var t = $('liMethod' + k);
+        t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on);
+      });
+      $('liEmailStep').hidden = m !== 'email';
+      $('liUsernameStep').hidden = m !== 'username';
+      $('liPassStep').hidden = m === 'google';
+      $('liGoogleStep').hidden = m !== 'google';
+    }
+    $('liMethodEmail').onclick = function () { showLiMethod('email'); };
+    $('liMethodUsername').onclick = function () { showLiMethod('username'); };
+    $('liMethodGoogle').onclick = function () { showLiMethod('google'); };
+
+    function oauthGoogle() {
+      if (!window.sb) return;
+      sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname.replace(/[^/]*$/, '') + next } });
+    }
+    $('suGoogle').addEventListener('click', oauthGoogle);
+    $('liGoogle').addEventListener('click', oauthGoogle);
+
+    $('loginForm').addEventListener('submit', async function (e) {
+      e.preventDefault(); if (!window.sb) return; msg('loginMsg', '');
+      var p = $('liPass').value;
+      if (!p) return msg('loginMsg', 'Enter your password.');
+      busy(this, true);
+      try {
+        var email;
+        if (liMethod === 'email') {
+          email = $('liEmail').value.trim();
+          if (!email) { msg('loginMsg', 'Enter your email and password.'); return; }
+        } else {
+          var uname = $('liUsername').value.trim();
+          if (!uname) { msg('loginMsg', 'Enter your username and password.'); return; }
+          var lu = await sb.rpc('lcs_email_for_username', { p_username: uname });
+          if (lu.error || !lu.data) { msg('loginMsg', 'Wrong username or password.'); return; }
+          email = lu.data;
+        }
+        var r = await sb.auth.signInWithPassword({ email: email, password: p });
+        if (r.error) return msg('loginMsg', /confirm/i.test(r.error.message) ? 'Please confirm your email first. Check your inbox.' : /invalid/i.test(r.error.message) ? (liMethod === 'username' ? 'Wrong username or password.' : 'Wrong email or password.') : r.error.message);
+        location.href = next;
+      } finally { busy(this, false); }
+    });
+
+    var dlg = $('resetDialog');
+    $('forgotBtn').onclick = function () { $('rsEmail').value = liMethod === 'email' ? $('liEmail').value : ''; msg('resetMsg', ''); dlg.showModal(); };
+    $('resetClose').onclick = function () { dlg.close(); };
+    $('resetForm').addEventListener('submit', async function (e) {
+      e.preventDefault(); if (!window.sb) return;
+      var em = $('rsEmail').value.trim(); if (!/^\S+@\S+\.\S+$/.test(em)) return msg('resetMsg', 'Enter a valid email address.');
+      var r = await sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + location.pathname });
+      if (r.error) return msg('resetMsg', r.error.message);
+      msg('resetMsg', 'If that email has an account, a reset link is on its way.', 'ok');
+    });
+
+    if (window.sb) {
+      sb.auth.onAuthStateChange(function (ev) {
+        if (ev === 'PASSWORD_RECOVERY') { recovering = true; ['signupForm', 'loginForm'].forEach(function (f) { $(f).hidden = true; }); $('newPassForm').hidden = false; }
+      });
+      $('newPassForm').addEventListener('submit', async function (e) {
+        e.preventDefault(); var p = $('npPass').value;
+        var perr = passwordError(p, (window.currentUser && window.currentUser.username) || '');
+        if (perr) return msg('newPassMsg', perr);
+        var r = await sb.auth.updateUser({ password: p });
+        if (r.error) return msg('newPassMsg', r.error.message);
+        msg('newPassMsg', 'Password updated. Taking you to the site...', 'ok'); setTimeout(function () { location.href = 'index.html'; }, 1200);
+      });
+      authReady.then(function () { if (window.currentUser && !recovering) location.replace(next); });
+    }
+  })();
+  </script>
+</body>
+</html>

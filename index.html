@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- BROWSER TITLE: intentionally blank until the site name is decided -->
+  <title></title>
+  <link rel="stylesheet" href="css/ascend-base.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/index-interactions.css">
+  <link rel="stylesheet" href="css/index-hub.css">
+  <script>
+    /* Image fallback: tries each file in data-fallback (separated by |) before giving up */
+    function imgFallback(img){var l=(img.getAttribute('data-fallback')||'').split('|').filter(Boolean),i=+(img.getAttribute('data-i')||0);if(i<l.length){img.setAttribute('data-i',i+1);img.src=l[i];}else{img.remove();}}
+  </script>
+</head>
+<body>
+  <!--
+    HOME PAGE = THE HUB. Page order:
+      1. Featured cover + Discover tabs
+      2. Browse the wiki (one tile per page on the site)
+      3. Highlights: matchups, latest articles, popular characters, power system
+      4. Chapter reviews + character rankings
+      5. Join the discussion + your account
+
+    IMAGES: every image slot below uses a plain file name. To add a picture, change only the file name and format.
+    Until a real file exists the slot quietly falls back to the striped placeholder.
+
+    LINKS: character links use character-profile.html?c=<slug>. Only slugs that are already listed in auth.html
+    (the twelve "stan" characters) are linked. Add a link for any other character once you know its slug.
+  -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html" aria-label="Home">
+        <i class="brand__mark" aria-hidden="true"></i>
+        <span class="brand__name"><!-- BRAND NAME: intentionally blank --></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="character-stats.html">Characters</a>
+        <a href="vote-rankings.html">Rankings</a>
+        <a href="community-threads.html">Community</a>
+        <a href="chapter-reviews.html">Chapter Reviews</a>
+        <a href="power-system.html">Power system</a>
+        <a href="Articles.html">Articles</a>
+        <a href="discuss.html">Discuss</a>
+        <a href="profile.html" id="navProfile" hidden>Profile</a>
+        <a href="auth.html?next=index.html#login" id="navLogin">Log in</a>
+      </nav>
+      <!-- Search is visual only until JavaScript/backend is added -->
+      <form class="search" role="search" action="#">
+        <input type="search" placeholder="Search (not yet active)" aria-label="Search, not yet active" disabled>
+      </form>
+    </div>
+  </header>
+
+  <main id="main" class="wrap page">
+
+    <!-- 1. Featured cover + Discover -->
+    <section class="hero" id="featured" aria-label="Featured analysis and trending">
+      <div class="hero__feature">
+
+        <!-- COVER ART. "Read analysis" opens the synopsis layer inside this box (CSS only, uses #synopsis) -->
+        <div class="img-ph hero__cover" id="cover">
+          <span class="img-ph__label">Cover art placeholder</span>
+          <!-- SLIDESHOW: each line below is one slide. To change a picture, replace ONLY the file name inside src="...".
+               Empty slots (src="theimage.jpg") are skipped automatically until a real file exists. Add more lines by copying one. -->
+          <div class="hero-slideshow" id="heroSlideshow" role="group" aria-roledescription="carousel" aria-label="Featured images">
+            <img class="hero-slide" src="wp14743075.jpg" alt="Slide 1" onerror="this.remove()">
+            <img class="hero-slide" src="wp15317508.png" alt="Slide 2" onerror="this.remove()">
+            <img class="hero-slide" src="theimage.jpg" alt="Slide 3" onerror="this.remove()">
+            <img class="hero-slide" src="theimage.jpg" alt="Slide 4" onerror="this.remove()">
+            <img class="hero-slide" src="theimage.jpg" alt="Slide 5" onerror="this.remove()">
+            <img class="hero-slide" src="theimage.jpg" alt="Slide 6" onerror="this.remove()">
+          </div>
+          <button type="button" class="hero-nav hero-nav--prev" id="heroPrev" aria-label="Previous image">&#8249;</button>
+          <button type="button" class="hero-nav hero-nav--next" id="heroNext" aria-label="Next image">&#8250;</button>
+          <div class="hero-dots" id="heroDots"></div>
+          <span class="tag">Featured analysis</span>
+
+          <!-- SYNOPSIS: same cover image behind it, darkened, tinted, with grain; fades in -->
+          <section class="synopsis" id="synopsis" aria-label="Synopsis">
+            <img class="synopsis__bg" src="wp15317508.png" alt="" onerror="this.remove()">
+            <div class="synopsis__body">
+              <p class="synopsis__kicker">Synopsis</p>
+              <h2 class="synopsis__title ph">Lookism Character and Stats wiki</h2>
+              <p class="synopsis__text ph">Welcome to LCSWiki, here you would find a lot about lookism including character stats,chapter reviews, open discussion rooms and a lot more.</p>
+              <div class="synopsis__actions">
+                <a class="btn" href="Articles.html">Read full analysis</a>
+                <a class="synopsis__close" href="#featured">Close</a>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <h1 class="display hero__title ph">Lookism Character and Stats wiki</h1>
+        <p class="hero__meta ph">PTJ comics / 60+ hours read time / Manwha/Anime</p>
+        <a class="btn" href="#synopsis">Read analysis</a>
+      </div>
+
+      <aside class="hero__trending" aria-labelledby="trending-title">
+        <div class="section-head"><h2 class="section-head__title" id="trending-title">Discover</h2><a class="section-head__link" href="#browse">Browse the wiki</a></div>
+        <!-- Click a tab to show its list. Double-click a tab to open its main page. -->
+        <div class="tabs" role="tablist" aria-label="Discover categories">
+          <button type="button" class="discover-tab is-active" role="tab" id="tab-articles" aria-selected="true" aria-controls="list-articles" data-target="list-articles" data-href="Articles.html">Articles</button>
+          <button type="button" class="discover-tab" role="tab" id="tab-characters" aria-selected="false" aria-controls="list-characters" data-target="list-characters" data-href="character-stats.html">Characters</button>
+        </div>
+        <p class="tabs__hint">Click to preview. Double-click to open.</p>
+        <ol class="rank-list discover-list" id="list-articles" role="tabpanel" aria-labelledby="tab-articles">
+          <li class="rank-row"><span class="rank-row__n">01</span><span class="thumb" aria-hidden="true"><img src="page-0034_12-12-11zon_1789657048800-452.webp" alt="" onerror="this.remove()"></span><span class="rank-row__main"><a class="rank-row__link" href="Articles.html"><strong>How to properly scale Lookism characters</strong></a><small>By S.thebutcher</small></span><span class="rank-row__side"></span></li>
+          <li class="rank-row"><span class="rank-row__n">02</span><span class="thumb" aria-hidden="true"><img src="james.jpg" alt="" onerror="this.remove()"></span><span class="rank-row__main"><a class="rank-row__link" href="Articles.html"><strong>Is James Lee Elite's second body?</strong></a><small>By S.thebutcher</small></span><span class="rank-row__side"></span></li>
+          <li class="rank-row"><span class="rank-row__n">03</span><span class="thumb" aria-hidden="true"><img src="images (2).jpg" alt="" onerror="this.remove()"></span><span class="rank-row__main"><a class="rank-row__link" href="Articles.html"><strong>What is Kitae's path?</strong></a><small>By S.thebutcher</small></span><span class="rank-row__side"></span></li>
+        </ol>
+        <ol class="rank-list discover-list" id="list-characters" role="tabpanel" aria-labelledby="tab-characters" hidden>
+          <li class="rank-row"><span class="rank-row__n">01</span><span class="thumb" aria-hidden="true"><img src="Characters/Gen1/James Lee/jameslee1.webp" alt="" onerror="this.remove()"></span><span class="rank-row__main"><a class="rank-row__link" href="character-profile.html?c=james-lee"><strong>James Lee</strong></a><small>Gen 1</small></span><span class="rank-row__side"></span></li>
+          <li class="rank-row"><span class="rank-row__n">02</span><span class="thumb" aria-hidden="true"><img src="Characters/Gen1/Kitae Kim/kitaeKim3.webp" alt="" onerror="this.remove()"></span><span class="rank-row__main"><a class="rank-row__link" href="character-profile.html?c=kitae-kim"><strong>Kitae Kim</strong></a><small>Gen 1</small></span><span class="rank-row__side"></span></li>
+          <li class="rank-row"><span class="rank-row__n">03</span><span class="thumb" aria-hidden="true"><img src="Characters/Gen 0/Shingen Yamazaki/Shingen5.webp" alt="" onerror="this.remove()"></span><span class="rank-row__main"><a class="rank-row__link" href="character-profile.html?c=shingen-yamazaki"><strong>Shingen Yamazaki</strong></a><small>Gen 0</small></span><span class="rank-row__side"></span></li>
+          <li class="rank-row"><span class="rank-row__n">04</span><span class="thumb" aria-hidden="true"><img src="Characters/Gen 0/Pacheonjo/Pacheonjo2.webp" alt="" onerror="this.remove()"></span><span class="rank-row__main"><a class="rank-row__link" href="character-profile.html?c=pacheon-jo"><strong>Pacheon Jo</strong></a><small>Gen 0</small></span><span class="rank-row__side"></span></li>
+          <li class="rank-row"><span class="rank-row__n">05</span><span class="thumb" aria-hidden="true"><img src="Characters/Gen 0/Bangho lee/Bangholee3.webp" alt="" onerror="this.remove()"></span><span class="rank-row__main"><a class="rank-row__link" href="character-stats.html"><strong>Bangho Lee</strong></a><small>Gen 0</small></span><span class="rank-row__side"></span></li>
+        </ol>
+      </aside>
+    </section>
+
+    <!-- 2. Browse the wiki: one tile for every page. Text is taken from each page's own description. -->
+    <section class="hub" id="browse" aria-labelledby="browse-title">
+      <div class="section-head"><h2 class="section-head__title" id="browse-title">Browse the wiki</h2></div>
+      <ul class="hub-grid">
+        <li><a class="hub-tile" href="character-stats.html"><strong>Characters</strong><span>Select a card to see attack potency, speed, endurance and technique tiers, masteries, unique skills and fighting style.</span></a></li>
+        <li><a class="hub-tile" href="vote-rankings.html"><strong>Rankings</strong><span>Rank characters by generation and overall. Your rankings are saved to your profile.</span></a></li>
+        <li><a class="hub-tile" href="chapter-reviews.html"><strong>Chapter Reviews</strong><span>Reviews of Lookism chapters.</span></a></li>
+        <li><a class="hub-tile" href="power-system.html"><strong>Power system</strong><span>Every fighting term in Lookism, one card each.</span></a></li>
+        <li><a class="hub-tile" href="Articles.html"><strong>Articles</strong><span>Analysis, breakdowns and deep dives. Written by S.thebutcher.</span></a></li>
+        <li><a class="hub-tile" href="discuss.html"><strong>Discuss</strong><span>Argue rankings, settle scaling debates and talk about the latest chapter with other readers.</span></a></li>
+        <li><a class="hub-tile" href="community-threads.html"><strong>Community threads</strong><span>Discussions kept on the wiki, so past conversations are easy to find again.</span><span class="hub-tag">Coming soon</span></a></li>
+        <li data-auth="out"><a class="hub-tile" href="auth.html?next=index.html#login" data-login><strong>Log in or sign up</strong><span>A free account lets you join the chats, make rankings and pick who you stan most.</span></a></li>
+        <li data-auth="in" hidden><a class="hub-tile" href="profile.html"><strong>Your profile</strong><span>Your rankings, who you stan most, and your account settings.</span></a></li>
+      </ul>
+    </section>
+
+    <!-- 3. Highlights -->
+    <section class="cards" aria-label="Highlights">
+      <article class="panel" id="matchups">
+        <div class="section-head"><h3 class="section-head__title">Trending matchups <small class="section-head__sub">in the community...</small></h3><a class="section-head__link" href="vote-rankings.html">View all</a></div>
+        <div class="vsline"><span class="thumb" aria-hidden="true"><img src="Characters/Gen1/James Lee/jameslee1.webp" alt="James Lee" onerror="this.remove()"></span><b>VS</b><span class="thumb" aria-hidden="true"><img src="Characters/Gen1/Kitae Kim/kitaeKim3.webp" alt="Kitae Kim" onerror="this.remove()"></span></div>
+        <div class="vsline__names"><strong>James Lee</strong><strong>Kitae Kim</strong></div>
+        <!-- MATCHUP METER: change data-james (0 to 100). Kitae gets the rest. 50 = stalemate. -->
+        <div class="matchup-meter" id="matchupMeter" data-james="50" role="img" aria-label="Matchup result">
+          <span class="matchup-meter__fill" id="meterJames"></span>
+          <span class="matchup-meter__fill matchup-meter__fill--right" id="meterKitae"></span>
+        </div>
+        <div class="meter-labels"><span id="meterJamesLabel"></span><span id="meterKitaeLabel"></span></div>
+        <p id="matchupVerdict">Stalemate.</p>
+        <div class="vote">
+          <p class="vote__title" id="voteTitle">Cast your vote</p>
+          <div class="vote-bar" id="voteBar" role="img" aria-labelledby="voteTitle"><span class="vote-bar__james" id="voteBarJames"></span><span class="vote-bar__kitae"></span></div>
+          <div class="meter-labels"><span id="voteJamesTxt">James Lee</span><span id="voteKitaeTxt">Kitae Kim</span></div>
+          <div class="vote-actions">
+            <button type="button" class="vote-btn vote-btn--james" id="voteJames" aria-pressed="false">James Lee</button>
+            <button type="button" class="vote-btn vote-btn--kitae" id="voteKitae" aria-pressed="false">Kitae Kim</button>
+          </div>
+          <p class="vote__status" id="voteStatus" aria-live="polite">No votes yet. Be the first.</p>
+        </div>
+        <p class="hub-note"><a class="hub-link" href="discuss.html?topic=ranking&amp;subject=James%20Lee%20vs%20Kitae%20Kim&amp;ref=index.html%23matchups">Discuss this matchup</a></p>
+      </article>
+      <article class="panel" id="articles">
+        <div class="section-head"><h3 class="section-head__title">Latest articles</h3><a class="section-head__link" href="Articles.html">View all</a></div>
+        <ul>
+        <li class="mini"><span class="thumb" aria-hidden="true"><img src="theimage.jpg" alt="" onerror="this.remove()"></span><a href="Articles.html"><strong>How to properly scale Lookism characters</strong><small>S.thebutcher</small></a></li>
+        <li class="mini"><span class="thumb" aria-hidden="true"><img src="theimage.jpg" alt="" onerror="this.remove()"></span><a href="Articles.html"><strong>What is Kitae's path?</strong><small>S.thebutcher</small></a></li>
+        <li class="mini"><span class="thumb" aria-hidden="true"><img src="theimage.jpg" alt="" onerror="this.remove()"></span><a href="Articles.html"><strong>Is James Lee Elite's second body?</strong><small>S.thebutcher</small></a></li>
+        </ul>
+        <p class="hub-note"><a class="hub-link" href="discuss.html?topic=article">Discuss an article</a></p>
+      </article>
+      <article class="panel" id="characters">
+        <div class="section-head"><h3 class="section-head__title">Popular characters</h3><a class="section-head__link" href="character-stats.html">View all</a></div>
+        <ul>
+        <li class="mini"><span class="thumb" aria-hidden="true"><img src="Characters/Gen1/James Lee/Jameslee4.webp" alt="" onerror="this.remove()"></span><a href="character-profile.html?c=james-lee"><strong>James Lee</strong><small>Gen 1</small></a></li>
+        <li class="mini"><span class="thumb" aria-hidden="true"><img src="Characters/Gen1/Kitae Kim/Kitaekim6.webp" alt="" onerror="this.remove()"></span><a href="character-profile.html?c=kitae-kim"><strong>Kitae Kim</strong><small>Gen 1</small></a></li>
+        <li class="mini"><span class="thumb" aria-hidden="true"><img src="Characters/Gen 0/Shingen Yamazaki/Shingen5.webp" alt="" onerror="this.remove()"></span><a href="character-profile.html?c=shingen-yamazaki"><strong>Shingen Yamazaki</strong><small>Gen 0</small></a></li>
+        </ul>
+      </article>
+      <!-- id="lookism" is kept so older links to index.html#lookism still land here -->
+      <article class="panel" id="lookism">
+        <div class="section-head"><h3 class="section-head__title">Power system</h3><a class="section-head__link" href="power-system.html">View all</a></div>
+        <ul>
+        <li class="mini"><span class="thumb" aria-hidden="true"><img src="images/power-system/path-1.webp" alt="" onerror="this.remove()"></span><a href="power-system-path.html"><strong>PATH</strong></a></li>
+        <li class="mini"><span class="thumb" aria-hidden="true"><img src="images/power-system/mastery.webp" alt="" onerror="this.remove()"></span><a href="power-system-mastery.html"><strong>Mastery</strong></a></li>
+        <li class="mini"><span class="thumb" aria-hidden="true"><img src="images/power-system/overcome.webp" alt="" onerror="this.remove()"></span><a href="power-system-overcome.html"><strong>Overcome</strong></a></li>
+        </ul>
+        <p class="hub-note">Every fighting term in Lookism, one card each.</p>
+      </article>
+    </section>
+
+    <!-- 4. Chapter reviews + rankings -->
+    <section class="cards cards--3" aria-label="Chapter reviews and rankings">
+      <article class="panel" id="chapter-reviews">
+        <div class="section-head"><h3 class="section-head__title">Chapter reviews</h3><a class="section-head__link" href="chapter-reviews.html">View all</a></div>
+        <p>Read the reviews, then talk the latest chapter over with other readers.</p>
+        <div class="hub-actions">
+          <a class="btn" href="chapter-reviews.html">Read chapter reviews</a>
+          <a class="hub-link" href="discuss.html?topic=chapter">Discuss a chapter</a>
+        </div>
+      </article>
+      <article class="panel" id="rankings">
+        <div class="section-head"><h3 class="section-head__title">Character rankings</h3><a class="section-head__link" href="vote-rankings.html">View all</a></div>
+        <div class="generation-rankings">
+          <section aria-labelledby="g0"><h4 id="g0">Gen 0</h4><ol class="rank-list"><li class="rank-row"><span class="rank-row__n">01</span><span class="thumb" aria-hidden="true"><img src="Characters/Gen 0/Gappryong Kim/Gap5.webp" alt="" onerror="this.remove()"></span><span class="rank-row__main"><a class="rank-row__link" href="character-profile.html?c=gappryong-kim"><strong>Gapryong Kim</strong></a></span><span class="rank-row__side"></span></li><li class="rank-row"><span class="rank-row__n">02</span><span class="thumb" aria-hidden="true"><img src="Characters/Gen 0/Shingen Yamazaki/True ultra instinct shingen.webp" alt="" onerror="this.remove()"></span><span class="rank-row__main"><a class="rank-row__link" href="character-profile.html?c=shingen-yamazaki"><strong>Shingen Yamazaki</strong></a></span><span class="rank-row__side"></span></li><li class="rank-row"><span class="rank-row__n">03</span><span class="thumb" aria-hidden="true"><img src="Characters/Gen 0/Jinyoung Park/Jinyoungparkfingercutoff.webp" alt="" onerror="this.remove()"></span><span class="rank-row__main"><strong>Jinyoung Park</strong></span><span class="rank-row__side"></span></li></ol></section>
+          <section aria-labelledby="g1"><h4 id="g1">Gen 1</h4><ol class="rank-list"><li class="rank-row"><span class="rank-row__n">01</span><span class="thumb" aria-hidden="true"><img src="Characters/Gen1/James Lee/Jameslee4.webp" alt="" onerror="this.remove()"></span><span class="rank-row__main"><a class="rank-row__link" href="character-profile.html?c=james-lee"><strong>James Lee</strong></a></span><span class="rank-row__side"></span></li><li class="rank-row"><span class="rank-row__n">02</span><span class="thumb" aria-hidden="true"><img src="Characters/Gen1/Kitae Kim/Kitae.webp" alt="" onerror="this.remove()"></span><span class="rank-row__main"><a class="rank-row__link" href="character-profile.html?c=kitae-kim"><strong>Kitae Kim</strong></a></span><span class="rank-row__side"></span></li><li class="rank-row"><span class="rank-row__n">03</span><span class="thumb" aria-hidden="true"><img src="Characters/Gen1/Yujae Seon/Yujaeseon1.webp" alt="" onerror="this.remove()"></span><span class="rank-row__main"><strong>Yujae Seon</strong></span><span class="rank-row__side"></span></li></ol></section>
+          <section aria-labelledby="g2"><h4 id="g2">Gen 2</h4><ol class="rank-list"><li class="rank-row"><span class="rank-row__n">01</span><span class="thumb" aria-hidden="true"><img src="Characters/Gen 2/Daniel park(Original Body)/Danielpark(og).webp" alt="" onerror="this.remove()"></span><span class="rank-row__main"><a class="rank-row__link" href="character-profile.html?c=daniel-park-og"><strong>Daniel Park (OG)</strong></a></span><span class="rank-row__side"></span></li><li class="rank-row"><span class="rank-row__n">02</span><span class="thumb" aria-hidden="true"><img src="Characters/Gen 2/Johan Seong/JohanSeong5.webp" alt="" onerror="this.remove()"></span><span class="rank-row__main"><a class="rank-row__link" href="character-profile.html?c=johan-seong"><strong>Johan Seong</strong></a></span><span class="rank-row__side"></span></li><li class="rank-row"><span class="rank-row__n">03</span><span class="thumb" aria-hidden="true"><img src="Characters/Gen 2/Daniel Park(Perfect Body)/Danielpark(pb)2.webp" alt="" onerror="this.remove()"></span><span class="rank-row__main"><a class="rank-row__link" href="character-profile.html?c=daniel-park-pb"><strong>Daniel Park (PB)</strong></a></span><span class="rank-row__side"></span></li></ol></section>
+          <section aria-labelledby="gall"><h4 id="gall">Overall</h4><ol class="rank-list"><li class="rank-row"><span class="rank-row__n">01</span><span class="thumb" aria-hidden="true"><img src="Characters/Gen1/James Lee/Jameslee4.webp" alt="" onerror="this.remove()"></span><span class="rank-row__main"><a class="rank-row__link" href="character-profile.html?c=james-lee"><strong>James Lee</strong></a></span><span class="rank-row__side"></span></li><li class="rank-row"><span class="rank-row__n">02</span><span class="thumb" aria-hidden="true"><img src="Characters/Gen1/Kitae Kim/Kitaekim6.webp" alt="" onerror="this.remove()"></span><span class="rank-row__main"><a class="rank-row__link" href="character-profile.html?c=kitae-kim"><strong>Kitae Kim</strong></a></span><span class="rank-row__side"></span></li><li class="rank-row"><span class="rank-row__n">03</span><span class="thumb" aria-hidden="true"><img src="Characters/Gen 2/Daniel park(Original Body)/DanielPark(og)4.webp" alt="" onerror="this.remove()"></span><span class="rank-row__main"><a class="rank-row__link" href="character-profile.html?c=daniel-park-og"><strong>Daniel Park (OG)</strong></a></span><span class="rank-row__side"></span></li></ol></section>
+        </div>
+      </article>
+    </section>
+
+    <!-- 5. Community + account. Copy comes from discuss.html, auth.html and profile.html. -->
+    <section class="hub-join" id="community" aria-label="Community and account">
+      <article class="panel">
+        <div class="section-head"><h2 class="section-head__title">Join the discussion</h2><a class="section-head__link" href="discuss.html">Open</a></div>
+        <p>Argue rankings, settle scaling debates and talk about the latest chapter with other readers.</p>
+        <ul class="hub-list">
+          <li><strong>Discord:</strong> a separate channel for rankings, scaling, chapter reviews and articles. Shows your username, not your phone number.</li>
+          <li><strong>WhatsApp:</strong> one general group for quick chat. Other members can see your phone number.</li>
+        </ul>
+        <a class="btn" href="discuss.html">Choose where to chat</a>
+        <p class="hub-fine">Community threads, which keep discussions on the wiki, are coming soon.</p>
+      </article>
+      <article class="panel" id="account">
+        <div class="section-head"><h2 class="section-head__title">Your account</h2></div>
+        <div data-auth="out">
+          <p>You need a free account to join the chats. An account also lets you make your own character rankings and pick who you stan most.</p>
+          <a class="btn" href="auth.html?next=index.html#login" data-login>Log in or sign up</a>
+        </div>
+        <div data-auth="in" hidden>
+          <p>Your profile keeps your rankings and who you stan most.</p>
+          <a class="btn" href="profile.html">Open your profile</a>
+        </div>
+      </article>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <!-- BRAND / TAGLINE: intentionally blank until provided -->
+      <p class="ph">[Footer tagline]</p>
+      <nav class="footer-nav" aria-label="Footer"><a href="index.html">Home</a><a href="character-stats.html">Characters</a><a href="vote-rankings.html">Rankings</a><a href="community-threads.html">Community</a><a href="chapter-reviews.html">Chapter Reviews</a><a href="power-system.html">Power system</a><a href="Articles.html">Articles</a><a href="discuss.html">Discuss</a></nav>
+    </div>
+  </footer>
+<script>
+/* ---------- Hero slideshow: each new image slides in from the left ---------- */
+window.addEventListener('load', function () {
+  var box = document.getElementById('heroSlideshow'); if (!box) return;
+  var slides = [].slice.call(box.querySelectorAll('.hero-slide')), cur = 0, timer, busy = false, MS = 800;
+  var dots = document.getElementById('heroDots'), cover = document.getElementById('cover');
+  if (!slides.length) return;
+  slides.forEach(function (s, i) {
+    s.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;transition:none;transform:none;display:' + (i ? 'none' : 'block');
+  });
+  if (slides.length < 2) { cover.classList.add('hero--single'); return; }
+  slides.forEach(function (s, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Show image ' + (i + 1));
+    b.onclick = function () { go(i, i > cur); restart(); }; dots.appendChild(b);
+  });
+  function mark() { [].forEach.call(dots.children, function (d, i) { d.classList.toggle('is-active', i === cur); }); }
+  function go(n, fromLeft) {
+    if (n === cur || busy) return; busy = true;
+    var out = slides[cur], inn = slides[n], e = 'cubic-bezier(.65,0,.35,1)';
+    inn.style.display = 'block'; inn.style.zIndex = 2; out.style.zIndex = 1;
+    inn.animate([{ transform: 'translateX(' + (fromLeft ? '-100%' : '100%') + ')' }, { transform: 'translateX(0)' }], { duration: MS, easing: e });
+    out.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(' + (fromLeft ? '100%' : '-100%') + ')' }], { duration: MS, easing: e })
+      .onfinish = function () { out.style.display = 'none'; busy = false; };
+    cur = n; mark();
+  }
+  function next() { go((cur + 1) % slides.length, true); }
+  function prev() { go((cur - 1 + slides.length) % slides.length, false); }
+  function restart() { clearInterval(timer); timer = setInterval(function () { if (!document.hidden) next(); }, 5000); }
+  document.getElementById('heroNext').onclick = function () { next(); restart(); };
+  document.getElementById('heroPrev').onclick = function () { prev(); restart(); };
+  cover.addEventListener('mouseenter', function () { clearInterval(timer); });
+  cover.addEventListener('mouseleave', restart);
+  mark(); restart();
+});
+
+/* ---------- Discover tabs: click = show list, double-click = open page ---------- */
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.discover-tab'));
+  function select(t) {
+    tabs.forEach(function (x) {
+      var on = x === t; x.classList.toggle('is-active', on); x.setAttribute('aria-selected', on);
+      document.getElementById(x.dataset.target).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function (e) {
+      if (e.detail === 0 && t.classList.contains('is-active')) { location.href = t.dataset.href; return; } /* keyboard: Enter on the open tab opens its page */
+      select(t);
+    });
+    t.addEventListener('dblclick', function () { location.href = t.dataset.href; });
+  });
+})();
+
+/* ---------- Matchup meter: edit data-james in the HTML (0 to 100) ---------- */
+(function () {
+  var m = document.getElementById('matchupMeter'); if (!m) return;
+  var names = document.querySelectorAll('.vsline__names strong');
+  var nJ = names[0].textContent, nK = names[1].textContent;
+  var j = parseFloat(m.getAttribute('data-james')); if (isNaN(j)) j = 50;
+  j = Math.max(0, Math.min(100, j)); var k = 100 - j, d = Math.round(Math.abs(j - k) * 10) / 10;
+  document.getElementById('meterJames').style.width = j + '%';
+  document.getElementById('meterKitae').style.width = k + '%';
+  document.getElementById('meterJamesLabel').textContent = nJ + ' ' + j + '%';
+  document.getElementById('meterKitaeLabel').textContent = nK + ' ' + k + '%';
+  var v = d === 0 ? 'Stalemate.' : (j > k ? nJ : nK) + ' wins by ' + d + '%.';
+  document.getElementById('matchupVerdict').textContent = v;
+  m.setAttribute('aria-label', nJ + ' ' + j + ' percent, ' + nK + ' ' + k + ' percent. ' + v);
+})();
+
+/* ---------- Voting bar: James Lee vs Kitae Kim ---------- */
+/* Votes are saved in this browser (localStorage). Sharing totals between visitors needs a backend. */
+(function () {
+  var KEY = 'lcs-vote-james-kitae', s = { james: 0, kitae: 0, mine: null };
+  try { var raw = localStorage.getItem(KEY); if (raw) s = JSON.parse(raw); } catch (e) {}
+  var bj = document.getElementById('voteJames'), bk = document.getElementById('voteKitae');
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function render() {
+    var t = s.james + s.kitae, pj = t ? Math.round(s.james / t * 1000) / 10 : 50, pk = t ? Math.round((100 - pj) * 10) / 10 : 50;
+    document.getElementById('voteBarJames').style.width = pj + '%';
+    document.getElementById('voteJamesTxt').textContent = 'James Lee ' + (t ? pj + '% (' + s.james + ')' : '');
+    document.getElementById('voteKitaeTxt').textContent = 'Kitae Kim ' + (t ? pk + '% (' + s.kitae + ')' : '');
+    bj.setAttribute('aria-pressed', s.mine === 'james'); bk.setAttribute('aria-pressed', s.mine === 'kitae');
+    document.getElementById('voteStatus').textContent = !t ? 'No votes yet. Be the first.' :
+      (s.mine ? 'You voted for ' + (s.mine === 'james' ? 'James Lee' : 'Kitae Kim') + '. Click the other button to change, or the same one to remove. ' : '') + t + (t === 1 ? ' vote' : ' votes') + ' total.';
+    document.getElementById('voteBar').setAttribute('aria-label', 'James Lee ' + pj + ' percent, Kitae Kim ' + pk + ' percent');
+  }
+  function cast(who) {
+    if (s.mine) s[s.mine]--;
+    if (s.mine === who) s.mine = null; else { s[who]++; s.mine = who; }
+    save(); render();
+  }
+  bj.onclick = function () { cast('james'); }; bk.onclick = function () { cast('kitae'); };
+  render();
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0/dist/umd/supabase.js"></script>
+<script src="css/supabase-client.js"></script>
+<script src="css/auth-state.js"></script>
+<script src="js/admin-dock-global.js" defer></script>
+<script src="js/site-nav.js" defer></script>
+</body>
+</html>
