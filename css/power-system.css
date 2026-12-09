@@ -1,0 +1,64 @@
+/* =====================================================================
+   power-system.css  —  Power system page (uses ascend-base.css tokens)
+   Cards: large image on top, term name and description underneath.
+   The first card (PATH) spans the full width and holds an image slider.
+   ===================================================================== */
+
+.ps-grid {
+  display: grid; gap: var(--gap-lg);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 820px) { .ps-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.ps-card {
+  --focus: 50% 8%;                      /* which part of the picture stays in view when cropped */
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.ps-card:hover, .ps-card:focus-within { border-color: var(--accent); }
+.ps-card__link { display: block; }
+.ps-card__link:focus-visible { outline-offset: -4px; }
+
+/* Image box: fixed shape, picture always fills it edge to edge with no stretching */
+.ps-card__media {
+  aspect-ratio: 16 / 10; min-height: 0;
+  border: 0; border-bottom: 1px solid var(--line);
+}
+.ps-card__media img, .ps-slide {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: var(--focus);
+  image-rendering: auto;
+}
+.ps-card__body { display: grid; gap: 6px; padding: 16px 18px 20px; }
+.ps-card__title { font-size: clamp(24px, 3vw, 32px); }
+
+/* PATH: full width, wider picture, larger title, whole card clickable */
+.ps-card--feature { grid-column: 1 / -1; position: relative; }
+.ps-card--feature .ps-card__media { aspect-ratio: 21 / 9; }
+.ps-card--feature .ps-card__body { padding: 22px 26px 28px; }
+.ps-card--feature .ps-card__title { font-size: clamp(40px, 7vw, 72px); }
+.ps-card--feature .ps-card__link { display: inline; }
+.ps-card--feature .ps-card__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+@media (max-width: 820px) { .ps-card--feature .ps-card__media { aspect-ratio: 4 / 3; } }
+
+/* Slider (sits above the clickable layer so arrows and dots still work) */
+.ps-slider { position: absolute; inset: 0; }
+.ps-slide { opacity: 0; transition: opacity .7s ease; }
+.ps-slide.is-active { opacity: 1; }
+.ps-nav {
+  position: absolute; top: 50%; z-index: 2; transform: translateY(-50%);
+  width: 44px; height: 44px; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--bg) 75%, transparent);
+  border: 1px solid var(--line); color: var(--white); font-size: 28px; line-height: 1;
+}
+.ps-nav:hover { border-color: var(--accent); }
+.ps-nav--prev { left: 12px; } .ps-nav--next { right: 12px; }
+.ps-dots { position: absolute; left: 0; right: 0; bottom: 8px; z-index: 2; display: flex; justify-content: center; }
+.ps-dots button { width: 28px; height: 28px; background: none; border: 0; padding: 0; display: grid; place-items: center; }
+.ps-dots button::before { content: ""; width: 10px; height: 10px; background: color-mix(in srgb, var(--white) 40%, transparent); border: 1px solid var(--bg); }
+.ps-dots button.is-active::before { background: var(--accent); }
+.ps-media--single .ps-nav, .ps-media--single .ps-dots { display: none; }
+
+/* Term pages */
+.ps-detail__media { aspect-ratio: 16 / 9; margin-bottom: var(--gap-lg); border: 1px solid var(--line); }

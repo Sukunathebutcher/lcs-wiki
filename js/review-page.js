@@ -1,0 +1,27 @@
+Store.ready().then(function(){
+var slug=new URLSearchParams(location.search).get('slug'),R=pubReviews().sort(function(a,b){return a.chapter-b.chapter}),
+i=R.findIndex(function(r){return r.slug===slug}),r=R[i],box=document.getElementById('review');
+if(!r){box.innerHTML='<div class="wrap rp-body"><div class="empty">This review was not found. <a href="chapter-reviews.html">Back to all reviews</a></div></div>';return}
+document.title='Chapter '+r.chapter+': '+r.title;
+var L=function(t){return(t||'').split('\n').map(function(x){return x.trim()}).filter(Boolean)},none='<p class="rv-soft">Nothing here yet.</p>';
+var iw=+r.imgW||100,ih=(r.imgH==null||r.imgH==='')?560:+r.imgH,imgStyle='width:'+iw+'%;'+(ih>0?'max-height:'+ih+'px;':''),hh=+r.heroH||({s:180,m:280,l:420}[r.heroSize]||280),pos={top:'center top',center:'center center',bottom:'center bottom'}[r.heroPos]||'center center';
+var body=(r.recap||'').split(/\n\s*\n/).map(function(p){p=p.trim();if(!p)return'';var m=p.match(/^img:\s*(\S+)/);return m?'<figure><img style="'+imgStyle+'" src="'+esc(m[1])+'" alt=""></figure>':'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>'}).join('')||'<p class="rv-soft">No overview yet.</p>';
+var hl=L(r.highlights),mo=L(r.moments),verdict=r.verdict||r.take||'',hasR=r.score!==''&&r.score!=null;
+var g=(r.gallery||[]).map(function(u){return '<a href="'+esc(u)+'" target="_blank" rel="noopener"><img style="object-fit:'+(r.galFit||'cover')+'" src="'+esc(u)+'" alt="" loading="lazy"></a>'}).join('');
+var url=encodeURIComponent(location.href),tt=encodeURIComponent('Chapter '+r.chapter+' review: '+r.title);
+function nav(x,t,ic){return x?'<a class="rp-btn" href="'+reviewLink(x)+'"><span aria-hidden="true">'+ic+'</span> '+t+'</a>':''}
+var tabs=[['ov','Overview'],['an','Analysis'],['mo','Key Moments'],['fv','Final Verdict']];
+box.innerHTML='<section class="rp-hero" style="min-height:'+hh+'px">'+(r.hero?'<img class="rv-banner__img" style="object-fit:'+(r.heroFit||'cover')+';object-position:'+pos+'" src="'+esc(r.hero)+'" alt="">':'')+'<div class="wrap rv-banner__in"><span class="rp-chip">Chapter Review</span><h1>Chapter '+esc(r.chapter)+': '+esc(r.title)+'</h1><p class="rp-tagline">'+esc(r.tagline||'')+'</p><p class="rv-meta">'+(hasR?'<span>'+stars(r.score)+' '+esc(r.score)+' / 5</span>':'')+'<span>'+fmtDate(r.date)+'</span><span>'+mins(r)+' min read</span></p></div></section>'+
+'<div class="wrap rp-body"><p class="crumbs"><a href="chapter-reviews.html">&larr; Back to Reviews</a></p><div class="rp-tabs" role="tablist">'+tabs.map(function(t,k){return '<button type="button" role="tab" class="rp-tab" data-p="'+t[0]+'" aria-selected="'+(k==0)+'">'+t[1]+'</button>'}).join('')+'</div>'+
+'<div class="rp-cols"><div class="rp-main">'+
+'<div data-panel="ov"><h2>Overview</h2>'+body+(hl.length?'<h2>Key Highlights</h2><ul class="rp-checks">'+hl.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')+(r.quote?'<blockquote class="rp-quote">'+esc(r.quote)+'</blockquote>':'')+'</div>'+
+'<div data-panel="an" hidden><h2>Detailed Analysis</h2>'+(r.analysis?esc(r.analysis).split(/\n\s*\n/).map(function(p){return '<p>'+p.replace(/\n/g,'<br>')+'</p>'}).join(''):none)+'</div>'+
+'<div data-panel="mo" hidden><h2>Key Moments</h2>'+(mo.length?'<ol class="rp-moments">'+mo.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>':none)+'</div>'+
+'<div data-panel="fv" hidden><h2>Final Verdict</h2><div class="rp-verdict"><p>'+(verdict?esc(verdict).replace(/\n/g,'<br>'):'<span class="rv-soft">No verdict yet.</span>')+'</p>'+(hasR?'<div class="rp-badge">'+esc(r.score)+' / 5<br>'+stars(r.score)+'</div>':'')+'</div></div>'+
+'</div><aside class="rp-side"><div class="rv-panel"><div class="rv-panel__h">Chapter Info</div><dl class="rp-facts"><dt>Chapter</dt><dd>'+esc(r.chapter)+'</dd><dt>Arc</dt><dd>'+esc(r.arc)+'</dd><dt>Date</dt><dd>'+fmtDate(r.date)+'</dd>'+(hasR?'<dt>Rating</dt><dd>'+stars(r.score)+' '+esc(r.score)+' / 5</dd>':'')+'</dl></div>'+
+'<div class="rv-panel"><div class="rv-panel__h">Quick Links</div><div class="rp-links">'+nav(R[i-1],'Previous Chapter','&lsaquo;')+nav(R[i+1],'Next Chapter','&rsaquo;')+'<a class="rp-btn" href="chapter-reviews.html"><span aria-hidden="true">&#9776;</span> All Reviews</a></div></div>'+
+'<div class="rv-panel"><div class="rv-panel__h">Share This Review</div><div class="rp-share"><a href="https://twitter.com/intent/tweet?text='+tt+'&url='+url+'" target="_blank" rel="noopener" aria-label="Share on X">X</a><a href="https://www.facebook.com/sharer/sharer.php?u='+url+'" target="_blank" rel="noopener" aria-label="Share on Facebook">f</a><button type="button" id="rp-copy" aria-label="Copy link">&#128279;</button></div></div></aside></div>'+
+'<section class="rp-gal" aria-labelledby="gal-h"><h2 id="gal-h">Gallery</h2>'+(g?'<div class="gallery" style="grid-template-columns:repeat(auto-fill,minmax('+(+r.galPx||({s:110,m:180,l:300}[r.galSize]||180))+'px,1fr))">'+g+'</div>':'<p class="rv-soft">No images added yet.</p>')+'</section></div>';
+box.addEventListener('click',function(e){var t=e.target.closest('.rp-tab');if(t){box.querySelectorAll('.rp-tab').forEach(function(x){x.setAttribute('aria-selected',x===t)});box.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=p.dataset.panel!==t.dataset.p})}
+ if(e.target.id==='rp-copy'&&navigator.clipboard)navigator.clipboard.writeText(location.href).then(function(){e.target.textContent='\u2713'})});
+});
