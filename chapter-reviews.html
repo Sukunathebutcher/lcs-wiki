@@ -1,43 +1,400 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- BROWSER TITLE: intentionally blank until the site name is decided -->
-  <title></title>
-  <link rel="stylesheet" href="css/ascend-base.css">
-  <link rel="stylesheet" href="css/chapter-reviews.css">
-  <link rel="stylesheet" href="css/reviews-extra.css">
-</head>
-<body class="rv-light">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="index.html" aria-label="Home"><i class="brand__mark" aria-hidden="true"></i><span class="brand__name"><!-- BRAND NAME: intentionally blank --></span></a>
-      <nav class="nav" aria-label="Main">
-        <a href="index.html">Home</a><a href="character-stats.html">Characters</a><a href="vote-rankings.html">Rankings</a><a href="community-threads.html">Community</a><a href="chapter-reviews.html" aria-current="page">Chapter Reviews</a><a href="index.html#lookism">Lookism</a>
-      </nav>
-    </div>
-  </header>
-  <section class="rv-banner" id="rv-banner" aria-label="Chapter Reviews"></section>
-  <main id="main" class="wrap rv rvh">
-    <nav class="rv-panel rvh__side" aria-label="Browse">
-      <div class="rv-panel__h">Browse</div>
-      <div class="rv-links"><a href="#latest">Latest Review</a><a href="#arcs">Arc Summaries</a><a href="#all">All Reviews</a></div>
-      <div class="rv-sub">By Arc</div><div class="rv-links" id="rv-side-arcs"></div>
-    </nav>
-    <div class="rvh__main">
-      <section id="latest" aria-labelledby="latest-h"><div class="rv-sec"><h2 id="latest-h">Latest Review</h2></div><div id="rv-latest"></div></section>
-      <section id="arcs" aria-labelledby="arcs-h"><div class="rv-sec"><h2 id="arcs-h">Arc Summaries</h2></div><div class="rv-arcs" id="rv-arcsum"></div></section>
-      <section id="all" aria-labelledby="all-h"><div class="rv-sec"><h2 id="all-h">All Chapter Reviews</h2><span id="rv-note"></span></div>
-        <div class="rv-tablewrap"><table class="rv-table"><thead><tr><th scope="col">Chapter</th><th scope="col">Title</th><th scope="col">Arc</th><th scope="col">Date</th><th scope="col">Rating</th></tr></thead><tbody id="rv-rows"></tbody></table></div></section>
-      <section aria-labelledby="by-h"><div class="rv-sec"><h2 id="by-h">Reviews by Arc</h2></div><div class="rv-arcs" id="rv-byarc"></div></section>
-    </div>
-  </main>
-  <footer class="site-footer"><div class="wrap footer-row"><p class="ph">[Footer tagline]</p><nav class="footer-nav" aria-label="Footer"><a href="index.html">Home</a><a href="character-stats.html">Characters</a><a href="vote-rankings.html">Rankings</a><a href="community-threads.html">Community</a><a href="chapter-reviews.html">Chapter Reviews</a></nav></div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0/dist/umd/supabase.js"></script>
-<script src="css/supabase-client.js"></script>
-<script src="css/auth-state.js"></script>
-<script src="js/reviews-store.js"></script><script src="js/reviews-page.js"></script>
-<script src="js/admin-dock-reviews.js" defer></script>
-</body></html>
+/* =====================================================================
+   ascend-base.css  —  ASCEND shared design system
+   ---------------------------------------------------------------------
+   Everything every page needs: tokens, reset, typography, header and
+   footer, buttons, panels, tabs, lists, stat bars, placeholders, grids.
+   Page-specific layouts live in each page's own .css file.
+
+   HOW TO RESTYLE THE WHOLE SITE: edit the tokens in section 1.
+   No other file hard-codes a colour.
+   ===================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap");
+
+/* 1. DESIGN TOKENS ---------------------------------------------------- */
+:root {
+  /* Surfaces */
+  --bg: #151311;                      /* page background */
+  --solid: #1E1B17;                   /* solid panel / bars */
+  --panel: rgba(30, 27, 23, .74);     /* translucent panel */
+  --raise: #2A2520;                   /* raised surface, empty bar track */
+  --line: #3B352D;                    /* borders and dividers */
+
+  /* Text */
+  --bone: #DDD5C5;                    /* body text */
+  --white: #F5F1E9;                   /* headings, strong text */
+  --muted: #9A917F;                   /* secondary text, placeholders */
+  --dim: #6F6759;                     /* decorative numbers only */
+
+  /* Accent (the single brand colour) */
+  --accent: #C0694A;
+  --accent-ink: #1A0E09;              /* text on top of the accent */
+  --ink: #1A1612;                     /* dark text on light buttons */
+
+  /* Buttons (separate tokens so light "paper" areas can invert them) */
+  --btn-bg: var(--white);
+  --btn-fg: var(--ink);
+
+  /* Image placeholder stripes */
+  --stripe-a: #1B1815;
+  --stripe-b: #25211D;
+
+  /* Typography */
+  --f-display: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  --f-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Layout */
+  --maxw: 1240px;
+  --gutter: 16px;
+  --gap: 16px;
+  --gap-lg: 32px;
+  --header-h: 66px;
+
+  color-scheme: dark;
+}
+
+/* ALTERNATE PALETTE — the cyan/navy look from the original reference.
+   To try it, delete the comment markers around this block.
+:root {
+  --bg: #070D17; --solid: #0B1524; --panel: rgba(11, 21, 36, .8);
+  --raise: #102036; --line: #1C3350;
+  --bone: #C9D6E6; --white: #EEF6FF; --muted: #8397AF; --dim: #566A82;
+  --accent: #2EC4D6; --accent-ink: #03171B; --ink: #05101C;
+  --stripe-a: #0A1626; --stripe-b: #0F1E33;
+}
+*/
+
+/* 2. RESET AND BASE --------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--bone);
+  font: 15px/1.5 var(--f-body);
+  -webkit-text-size-adjust: 100%;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+:disabled, [aria-disabled="true"] { cursor: not-allowed; opacity: .55; }
+[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Subtle film grain behind all content (decorative, no JavaScript) */
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .3;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .91 0 0 0 0 .84 2 0 0 0 -.8'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body > * { position: relative; z-index: 1; }
+
+/* 3. TYPOGRAPHY ------------------------------------------------------- */
+.display {
+  font-family: var(--f-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  line-height: 1;
+  color: var(--white);
+}
+.title-xl { font-size: clamp(34px, 6vw, 64px); }
+.title-lg { font-size: clamp(28px, 4vw, 44px); }
+.title-md { font-size: 24px; }
+.label {
+  font-size: 12px; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--muted);
+}
+.ph { color: var(--muted); }            /* placeholder text, always [in brackets] */
+.muted { color: var(--muted); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.skip-link {
+  position: absolute; left: 8px; top: -60px; z-index: 100;
+  background: var(--white); color: var(--ink); padding: 10px 14px; font-weight: 700;
+}
+.skip-link:focus { top: 8px; }
+
+/* 4. LAYOUT HELPERS --------------------------------------------------- */
+.wrap {
+  max-width: var(--maxw); margin: 0 auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+.page { padding-top: 26px; padding-bottom: 30px; }
+.row { display: flex; align-items: center; gap: 10px; }
+.between { justify-content: space-between; }
+.wrap-flex { flex-wrap: wrap; }
+.stack > * + * { margin-top: var(--gap); }
+
+/* Equal-column grids that collapse on smaller screens */
+.grid { display: grid; gap: var(--gap); }
+.grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1020px) { .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 820px)  { .grid--3, .grid--2 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px)  { .grid--4 { grid-template-columns: minmax(0, 1fr); } }
+
+/* Two-column page layouts */
+.layout { display: grid; gap: var(--gap-lg); align-items: start; }
+.layout--main-side { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.layout--side-main { grid-template-columns: 220px minmax(0, 1fr); }
+@media (max-width: 820px) { .layout--main-side, .layout--side-main { grid-template-columns: minmax(0, 1fr); } }
+
+/* 5. HEADER AND NAVIGATION ------------------------------------------- */
+.site-header {
+  position: sticky; top: 0; z-index: 40;
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  border-bottom: 1px solid var(--line);
+}
+.header-row {
+  display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+  min-height: var(--header-h); padding-top: 6px; padding-bottom: 6px;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px; min-height: 44px;
+  font-family: var(--f-display); font-size: 26px; letter-spacing: .08em; color: var(--white);
+}
+.brand__mark { display: block; width: 14px; height: 14px; background: var(--accent); }
+.nav { display: flex; gap: 4px; flex: 1; min-width: 0; overflow-x: auto; }
+.nav a {
+  padding: 10px 12px; color: var(--muted); font-weight: 500; white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+.nav a:hover { color: var(--white); }
+.nav a[aria-current="page"] { color: var(--white); border-bottom-color: var(--accent); }
+.search { width: min(280px, 100%); }
+.search input {
+  width: 100%; height: 40px; padding: 0 12px;
+  background: transparent; border: 1px solid var(--line);
+}
+.search input::placeholder { color: var(--muted); }
+@media (max-width: 820px) {
+  .nav { order: 3; flex-basis: 100%; }
+  .search { margin-left: auto; }
+}
+
+/* 6. FOOTER ----------------------------------------------------------- */
+.site-footer {
+  margin-top: 46px; padding: 22px 0 40px;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 13px;
+}
+.footer-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.footer-nav { display: flex; gap: 16px; flex-wrap: wrap; }
+.footer-nav a:hover { color: var(--white); }
+
+/* 7. SECTION HEADINGS, PANELS, NOTICES ------------------------------- */
+.section-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  margin-bottom: 12px; padding-bottom: 8px;
+  border-bottom: 2px solid var(--white);
+  font-family: var(--f-display); font-weight: 400;
+  text-transform: uppercase; letter-spacing: .06em; font-size: 21px; color: var(--white);
+}
+.section-head__title { font: inherit; letter-spacing: inherit; text-transform: inherit; }
+.section-head__link {
+  font-family: var(--f-body); font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--muted);
+}
+.section-head__link:hover { color: var(--white); }
+
+.panel { background: var(--panel); border: 1px solid var(--line); padding: 16px; }
+.panel > .section-head { margin-top: 0; }
+
+.page-head { display: grid; gap: 8px; margin-bottom: 24px; }
+.page-head__row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.page-head__lead { color: var(--muted); max-width: 64ch; }
+
+.notice {
+  margin-bottom: 24px; padding: 10px 14px;
+  border: 1px dashed var(--accent); color: var(--bone);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  font-size: 14px;
+}
+.notice strong { color: var(--white); }
+.status {
+  display: inline-block; padding: 4px 8px;
+  border: 1px solid var(--line); color: var(--muted);
+  font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+}
+.empty {
+  padding: 18px; border: 1px dashed var(--line);
+  color: var(--muted); text-align: center; font-size: 14px;
+}
+
+/* Wireframe banner shown at the top of reference pages */
+.wf-banner {
+  padding: 8px 0; background: var(--raise); border-bottom: 1px solid var(--line);
+  font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+}
+.wf-banner a { color: var(--white); text-decoration: underline; margin-left: 12px; }
+
+/* 8. BUTTONS, TAGS, CHIPS -------------------------------------------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 42px; padding: 10px 18px;
+  background: var(--btn-bg); color: var(--btn-fg);
+  border: 1px solid var(--btn-bg); font-weight: 700;
+  transition: transform .08s ease;
+}
+.btn:active:not(:disabled) { transform: translateY(1px) scale(.97); }
+.btn--ghost { background: transparent; color: var(--white); border-color: var(--line); }
+.btn--sm { min-height: 34px; padding: 6px 12px; font-size: 13px; }
+.tag {
+  display: inline-block; padding: 6px 12px;
+  background: var(--accent); color: var(--accent-ink);
+  font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-block; padding: 5px 12px;
+  border: 1px solid var(--line); color: var(--muted); font-size: 13px;
+}
+.chip--accent { border-color: var(--accent); color: var(--accent); }
+
+/* 9. TABS (plain links or labels; no JavaScript needed) -------------- */
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.tabs a, .tabs span {
+  padding: 10px 14px; color: var(--muted); font-weight: 500; white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+.tabs a:hover { color: var(--white); }
+.tabs [aria-current], .tabs .is-active { color: var(--white); border-bottom-color: var(--white); }
+
+/* Vertical link list (sidebars) */
+.side-nav a {
+  display: block; padding: 9px 12px; color: var(--muted);
+  border-left: 2px solid transparent;
+}
+.side-nav a:hover { color: var(--white); }
+.side-nav a[aria-current] { color: var(--white); border-left-color: var(--accent); background: var(--raise); }
+
+/* 10. IMAGE PLACEHOLDERS --------------------------------------------- */
+.img-ph {
+  position: relative; display: block; min-height: 120px; overflow: hidden;
+  border: 1px solid var(--line);
+  background: repeating-linear-gradient(135deg, var(--stripe-a) 0 7px, var(--stripe-b) 7px 8px);
+}
+.img-ph__label {
+  position: absolute; right: 12px; bottom: 10px;
+  font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+}
+.img-ph--16x9 { aspect-ratio: 16 / 9; }
+.img-ph--wide { aspect-ratio: 21 / 9; }
+.img-ph--portrait { aspect-ratio: 3 / 4; }
+.img-ph--square { aspect-ratio: 1; }
+.thumb {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px;
+  border: 1px solid var(--line);
+  background: repeating-linear-gradient(135deg, var(--stripe-a) 0 5px, var(--raise) 5px 6px);
+  font-family: var(--f-display); font-size: 15px; color: var(--bone);
+}
+.thumb--round { border-radius: 50%; }
+
+/* 11. LISTS: mini rows and ranking rows ------------------------------ */
+.mini { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.mini:last-child { border-bottom: 0; }
+.mini a { display: block; min-width: 0; }
+.mini strong, .mini small { display: block; }
+.mini :where(strong) { color: var(--white); font-size: 14px; line-height: 1.25; }
+.mini :where(small) { color: var(--muted); }
+
+.rank-row {
+  display: grid; grid-template-columns: 40px 44px minmax(0, 1fr) auto; gap: 12px; align-items: center;
+  padding: 10px 0; border-bottom: 1px solid var(--line);
+}
+.rank-row:last-child { border-bottom: 0; }
+.rank-row__n { font-family: var(--f-display); font-size: 28px; line-height: 1; color: var(--dim); }
+.rank-row:first-child .rank-row__n { color: var(--accent); }
+.rank-row__main strong, .rank-row__main small { display: block; }
+.rank-row__main :where(strong) { color: var(--white); line-height: 1.25; }
+.rank-row__main :where(small) { color: var(--muted); }
+.rank-row__side { display: flex; align-items: center; gap: 10px; }
+.rank-row__metric { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* 12. STATISTICS: key/value, tier badge, stat bars ------------------- */
+.kv { display: grid; grid-template-columns: minmax(80px, 38%) 1fr; }
+.kv dt, .kv dd { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.kv dt { color: var(--muted); font-size: 13px; }
+.kv dd { color: var(--bone); }
+
+.tier {
+  display: inline-grid; justify-items: center; gap: 2px; min-width: 120px;
+  padding: 12px 18px; border: 1px solid var(--accent); text-align: center;
+}
+.tier__letter { font-family: var(--f-display); font-size: 56px; line-height: 1; color: var(--white); font-weight: 400; }
+.tier--sm { min-width: 0; padding: 6px 12px; }
+.tier--sm .tier__letter { font-size: 28px; }
+
+.stat { display: grid; grid-template-columns: minmax(90px, 140px) minmax(0, 1fr) minmax(50px, auto); gap: 12px; align-items: center; padding: 8px 0; }
+.stat__label { font-size: 13px; font-weight: 700; color: var(--white); }
+.stat__bar { display: block; height: 8px; background: var(--raise); }
+.stat__bar > i { display: block; height: 100%; background: var(--accent); }
+.stat__value { text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; }
+
+/* Bar widths. Use one of these classes on the <i> inside .stat__bar */
+.w-0 { width: 0; }   .w-10 { width: 10%; } .w-20 { width: 20%; } .w-30 { width: 30%; }
+.w-40 { width: 40%; } .w-50 { width: 50%; } .w-60 { width: 60%; } .w-70 { width: 70%; }
+.w-80 { width: 80%; } .w-90 { width: 90%; } .w-100 { width: 100%; }
+
+/* Side-by-side versus row: left bar | label | right bar */
+.vs-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) 120px minmax(0, 1fr); gap: 14px; align-items: center;
+  padding: 10px 0; border-bottom: 1px solid var(--line);
+}
+.vs-row__side { display: flex; align-items: center; gap: 10px; }
+.vs-row__side--left { flex-direction: row-reverse; }
+.vs-row__side .stat__bar { flex: 1; }
+.vs-row__side--left .stat__bar { display: flex; justify-content: flex-end; }
+.vs-row__side--right .stat__bar > i { background: var(--white); }
+.vs-row__value { min-width: 34px; font-variant-numeric: tabular-nums; }
+.vs-row__side--left .vs-row__value { text-align: right; }
+.vs-row__label { text-align: center; font-weight: 700; color: var(--white); }
+@media (max-width: 820px) {
+  .vs-row { grid-template-columns: 1fr; gap: 6px; }
+  .vs-row__label { order: -1; text-align: left; }
+}
+
+/* 13. FORMS AND TABLES ------------------------------------------------ */
+.form { display: grid; gap: 12px; }
+.form label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.form input, .form select, .form textarea {
+  width: 100%; min-height: 40px; padding: 9px 12px;
+  background: transparent; border: 1px solid var(--line); color: var(--bone);
+}
+.form textarea { min-height: 110px; resize: vertical; }
+
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table caption { text-align: left; padding-bottom: 8px; color: var(--muted); font-size: 13px; }
+.table th, .table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.table th {
+  font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+}
+
+/* LCSWiki patch 2026-11-01 */
+/* nav: no scrollbar (it still scrolls by touch, trackpad or arrow keys) */
+.nav { scrollbar-width: none; -ms-overflow-style: none; }
+.nav::-webkit-scrollbar { display: none; }
+
+/* framing: character art is face-first, never centred */
+.thumb img, .tb-thumb img, .mthumb img, .img-ph img { object-position: 50% 8%; }
+
+/* short cards no longer stretch to match a taller neighbour (removes the empty space) */
+.cards, .cards--3 { align-items: start; }
+
+@media (prefers-reduced-motion: reduce) { .nav { scroll-behavior: auto; } }
