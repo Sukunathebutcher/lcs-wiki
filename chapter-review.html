@@ -8,7 +8,57 @@
   <link rel="stylesheet" href="css/ascend-base.css">
   <link rel="stylesheet" href="css/chapter-reviews.css">
   <link rel="stylesheet" href="css/reviews-extra.css">
-  <link rel="stylesheet" href="css/reviews-ascend.css">
+  <style>
+/* Review pages in the ASCEND style. Load LAST. Colours come from ascend-base.css. */
+body.rv-ascend{background:var(--bg);color:var(--bone);font-family:var(--f-body)}
+
+/* generated review blocks: drop the light colours */
+body.rv-ascend main [class*="rv"]{background-color:transparent;color:inherit;border-color:var(--line);font-family:inherit}
+body.rv-ascend main :is(h1,h2,h3,h4){font-family:var(--f-display);font-weight:400;text-transform:uppercase;letter-spacing:.05em;color:var(--white)}
+body.rv-ascend main .rv-panel{background:var(--panel);border:1px solid var(--line);border-radius:0;overflow:hidden}
+body.rv-ascend main .rv-panel__h{background:var(--raise);color:var(--white);font-family:var(--f-display);text-transform:uppercase;letter-spacing:.06em}
+body.rv-ascend main .rv-sub{color:var(--muted)}
+body.rv-ascend main .rv-links a{color:var(--bone);border-color:var(--line)}
+body.rv-ascend main .rv-links a:hover{background:var(--raise);color:var(--white)}
+body.rv-ascend main .rv-sec{border-bottom:2px solid var(--white)}
+body.rv-ascend main :is(th,td){border-color:var(--line)}
+body.rv-ascend main th{color:var(--muted)}
+
+/* nothing may be wider than the screen */
+html,body.rv-ascend{max-width:100%;overflow-x:clip}
+body.rv-ascend :is(main,main *,.rv-banner,.rv-banner *){min-width:0;overflow-wrap:break-word}
+body.rv-ascend :is(img,video,iframe){max-width:100%}
+body.rv-ascend .rv-tablewrap{max-width:100%;overflow-x:auto}
+body.rv-ascend .rv-table :is(th,td){overflow-wrap:normal}
+
+@media (max-width:820px){
+  body.rv-ascend main.rvh{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
+  body.rv-ascend main.rvh>*{grid-column:1;grid-row:auto;width:100%}
+  body.rv-ascend .rv-arcs{grid-template-columns:minmax(0,1fr)}
+  /* stops iPhone zooming in when you tap a field, dock included */
+  input,select,textarea{font-size:16px !important}
+}
+
+/* force every box onto the ASCEND palette */
+body.rv-ascend main :is(.rv-panel,.rv-links,.rv-links a,.rv-sub,.rv-tablewrap,.rv-table,.rv-table *){background:transparent !important;color:var(--bone) !important;border-color:var(--line) !important;border-radius:0 !important;box-shadow:none !important}
+body.rv-ascend main .rv-panel{background:var(--solid) !important}
+body.rv-ascend main .rv-panel__h{background:var(--raise) !important;color:var(--white) !important}
+body.rv-ascend main :is(h1,h2,h3,h4){color:var(--white) !important}
+body.rv-ascend :is(#rv-latest,#rv-arcsum,#rv-byarc,#review) *{background-color:transparent !important;color:var(--bone) !important;border-color:var(--line) !important;border-radius:0 !important;box-shadow:none !important}
+body.rv-ascend :is(#rv-latest,#rv-arcsum,#rv-byarc)>*{background:var(--solid) !important;border:1px solid var(--line) !important}
+body.rv-ascend :is(#rv-latest,#rv-arcsum,#rv-byarc,#review) :is(h1,h2,h3,h4,strong,b){color:var(--white) !important;font-family:var(--f-display);font-weight:400;letter-spacing:.04em}
+
+/* keep the page inside the screen */
+body.rv-ascend main.rvh{box-sizing:border-box;max-width:min(100%,var(--maxw)) !important;margin:0 auto !important;padding:16px !important}
+body.rv-ascend main :is(.rvh__side,.rvh__main,section,#rv-latest,#rv-latest>*){box-sizing:border-box;max-width:100% !important;margin-left:0;margin-right:0}
+
+/* admin dock */
+.rd-gear{background:var(--accent) !important;color:var(--accent-ink) !important}
+.rd-panel,.rd-panel :is(.rd-top,.rd-tabs,.rd-card,.rd-item,input,select,textarea){background:var(--solid) !important;color:var(--bone) !important;border-color:var(--line) !important}
+.rd-panel :is(.rd-btn,.rd-tab){background:var(--raise) !important;color:var(--white) !important;border-color:var(--line) !important}
+.rd-panel :is(.rd-primary,.rd-tab[aria-selected=true]){background:var(--accent) !important;color:var(--accent-ink) !important}
+.rd-panel :is(label,small,.rd-hint,.rd-url){color:var(--muted) !important}
+</style>
 </head>
 <body class="rv-ascend">
   <a class="skip-link" href="#main">Skip to content</a>
